@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurslar — SAHIH Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><div class="sidebar-logo-icon">S</div><div class="sidebar-logo-text">SAHIH <span>Academy</span><br/><small>Boshqaruv paneli</small></div></div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Asosiy</div>
+    <a href="/admin/dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="/admin/students.html" class="nav-item"><span class="nav-icon">👨‍🎓</span> O'quvchilar</a>
+    <a href="/admin/courses.html" class="nav-item active"><span class="nav-icon">📚</span> Kurslar</a>
+    <a href="/admin/attendance.html" class="nav-item"><span class="nav-icon">✅</span> Davomat</a>
+    <a href="/admin/payments.html" class="nav-item"><span class="nav-icon">💰</span> To'lovlar</a>
+    <div class="nav-section-label">Tahlil</div>
+    <a href="/admin/analytics.html" class="nav-item"><span class="nav-icon">📈</span> Analitika</a>
+    <a href="/admin/leads.html" class="nav-item"><span class="nav-icon">📋</span> Arizalar</a>
+    <div class="nav-section-label">Sozlamalar</div>
+    <a href="/admin/users.html" class="nav-item"><span class="nav-icon">👥</span> Foydalanuvchilar</a>
+    <a href="/" class="nav-item" target="_blank"><span class="nav-icon">🌐</span> Sayt</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-info"><div class="user-avatar" id="sidebarUserInit">A</div><div class="user-details"><strong id="sidebarUserName">Admin</strong><span id="sidebarUserRole">Administrator</span></div></div>
+    <button class="btn-logout" onclick="logout()">🚪 Chiqish</button>
+  </div>
+</aside>
+
+<div class="main-content">
+  <header class="topbar">
+    <button class="hamburger-btn" id="hamburgerBtn"><span></span><span></span><span></span></button>
+    <span class="topbar-title">Kurslar</span>
+    <div class="topbar-right"><button class="btn btn-primary" onclick="openModal('addCourseModal')">+ Yangi kurs</button></div>
+  </header>
+
+  <div class="page-content">
+    <div id="coursesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px">
+      <div class="loading"><div class="spinner"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD COURSE MODAL -->
+<div class="modal-overlay" id="addCourseModal">
+  <div class="modal">
+    <div class="modal-header"><h3>Yangi kurs qo'shish</h3><button class="modal-close" onclick="closeModal('addCourseModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Kurs nomi *</label><input class="form-control" id="c_name" placeholder="English Beginner A1" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Fani *</label>
+          <select class="form-control" id="c_subject">
+            <option value="english">🇬🇧 Ingliz tili</option>
+            <option value="russian">🇷🇺 Rus tili</option>
+            <option value="arabic">📖 Arab tili</option>
+            <option value="mathematics">📐 Matematika</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Daraja</label>
+          <select class="form-control" id="c_level">
+            <option value="beginner">Boshlang'ich</option>
+            <option value="intermediate">O'rta</option>
+            <option value="advanced">Yuqori</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>O'qituvchi</label><select class="form-control" id="c_teacher"><option value="">Tanlang...</option></select></div>
+      <div class="form-group"><label>Jadval</label><input class="form-control" id="c_schedule" placeholder="Du, Chor, Juma | 09:00-10:30" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Narx (oy/so'm) *</label><input class="form-control" id="c_price" type="number" placeholder="450000" /></div>
+        <div class="form-group"><label>Max o'quvchi</label><input class="form-control" id="c_max" type="number" placeholder="15" /></div>
+      </div>
+      <div class="form-group"><label>Tavsif</label><textarea class="form-control" id="c_desc" rows="2"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('addCourseModal')">Bekor qilish</button>
+      <button class="btn btn-primary" onclick="addCourse()">Saqlash</button>
+    </div>
+  </div>
+</div>
+
+<!-- COURSE DETAIL MODAL -->
+<div class="modal-overlay" id="courseDetailModal">
+  <div class="modal" style="max-width:700px">
+    <div class="modal-header"><h3 id="detailCourseName">Kurs</h3><button class="modal-close" onclick="closeModal('courseDetailModal')">✕</button></div>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/js/admin-common.js"></script>
+<script>
+requireAuth(); initUserDisplay(); initSidebar();
+
+async function loadCourses() {
+  const res = await api('/courses');
+  const courses = await res.json();
+  const grid = document.getElementById('coursesGrid');
+  if (!courses.length) { grid.innerHTML = `<div class="empty-state">📚 <p>Kurslar yo'q</p></div>`; return; }
+  const bg = { english: '#EFF6FF', russian: '#FFF0F0', arabic: '#F0FDF4', mathematics: '#FFFBEB' };
+  grid.innerHTML = courses.map(c => `
+    <div class="card" style="overflow:visible">
+      <div style="padding:22px 24px;border-bottom:1px solid var(--border);background:${bg[c.subject]};border-radius:12px 12px 0 0">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:24px">${subjectEmoji[c.subject]}</span>
+          <span class="badge badge-${c.subject}">${subjectLabel[c.subject]}</span>
+        </div>
+        <h3 style="font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:4px">${c.name}</h3>
+        <p style="font-size:12px;color:var(--text-muted)">${c.level === 'beginner' ? 'Boshlang\'ich' : c.level === 'intermediate' ? 'O\'rta' : 'Yuqori'}</p>
+      </div>
+      <div style="padding:18px 24px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+          <div style="font-size:12px;color:var(--text-muted)">👩‍🏫 O'qituvchi<br/><strong style="color:var(--primary);font-size:13px">${c.teacher_name || '—'}</strong></div>
+          <div style="font-size:12px;color:var(--text-muted)">👥 O'quvchilar<br/><strong style="color:var(--primary);font-size:13px">${c.enrolled_count}/${c.max_students}</strong></div>
+          <div style="font-size:12px;color:var(--text-muted)">📅 Jadval<br/><strong style="color:var(--primary);font-size:13px">${c.schedule || '—'}</strong></div>
+          <div style="font-size:12px;color:var(--text-muted)">💰 Narx<br/><strong style="color:var(--gold);font-size:13px">${fmtMoney(c.price_monthly)}/oy</strong></div>
+        </div>
+        <div style="background:var(--off-white);border-radius:8px;height:8px;overflow:hidden;margin-bottom:16px">
+          <div style="height:100%;background:var(--gold);width:${Math.min(100,(c.enrolled_count/c.max_students)*100)}%;border-radius:8px"></div>
+        </div>
+        <button class="btn btn-outline btn-sm" style="width:100%;justify-content:center" onclick="viewCourse(${c.id})">O'quvchilar ro'yxati →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function loadTeachers() {
+  // We'll just populate from known data for now
+  const res = await api('/auth/me');
+}
+
+async function addCourse() {
+  const body = {
+    name: document.getElementById('c_name').value.trim(),
+    subject: document.getElementById('c_subject').value,
+    level: document.getElementById('c_level').value,
+    teacher_id: document.getElementById('c_teacher').value || null,
+    schedule: document.getElementById('c_schedule').value.trim(),
+    price_monthly: parseInt(document.getElementById('c_price').value),
+    max_students: parseInt(document.getElementById('c_max').value) || 15,
+    description: document.getElementById('c_desc').value.trim(),
+  };
+  if (!body.name || !body.price_monthly) { toast('Ism va narx majburiy!', 'error'); return; }
+  const res = await api('/courses', { method: 'POST', body });
+  if (res?.ok) { toast('Kurs qo\'shildi!'); closeModal('addCourseModal'); loadCourses(); }
+  else toast('Xatolik', 'error');
+}
+
+async function viewCourse(id) {
+  const res = await api(`/courses/${id}`);
+  const course = await res.json();
+  document.getElementById('detailCourseName').textContent = course.name;
+  document.getElementById('detailBody').innerHTML = `
+    <div style="margin-bottom:20px">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px">
+        <div style="background:var(--off-white);padding:14px;border-radius:8px;text-align:center"><div style="font-size:1.4rem;font-weight:800;color:var(--primary)">${course.students?.length || 0}</div><div style="font-size:12px;color:var(--text-muted)">O'quvchilar</div></div>
+        <div style="background:var(--gold-pale);padding:14px;border-radius:8px;text-align:center"><div style="font-size:1.4rem;font-weight:800;color:var(--gold)">${fmtMoney(course.price_monthly)}</div><div style="font-size:12px;color:var(--text-muted)">Oylik narx</div></div>
+        <div style="background:var(--off-white);padding:14px;border-radius:8px;text-align:center"><div style="font-size:1.4rem;font-weight:800;color:var(--primary)">${course.max_students}</div><div style="font-size:12px;color:var(--text-muted)">Maksimal</div></div>
+      </div>
+    </div>
+    <h4 style="font-size:14px;font-weight:700;color:var(--primary);margin-bottom:12px">O'quvchilar ro'yxati</h4>
+    ${course.students?.length ? `
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>Ism</th><th>Telefon</th><th>Boshlagan</th><th>Holat</th></tr></thead>
+        <tbody>${course.students.map((s,i) => `
+          <tr><td>${i+1}</td><td>${s.full_name}</td><td>${s.phone}</td><td>${fmtDate(s.start_date)}</td>
+          <td><span class="badge badge-${s.enrollment_status}">${s.enrollment_status === 'active' ? 'Faol' : s.enrollment_status}</span></td></tr>
+        `).join('')}</tbody>
+      </table></div>` : '<p style="color:var(--text-muted);font-size:14px;padding:24px;text-align:center">Hali o\'quvchi yo\'q</p>'}
+  `;
+  openModal('courseDetailModal');
+}
+
+loadCourses();
+</script>
+</body>
+</html>

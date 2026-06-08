@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Gold chevron (solid filled ∧) -->
+  <path d="M22 44 L50 18 L78 44 L70 44 L50 27 L30 44 Z" fill="#C9A028"/>
+
+  <!-- Navy M with inner cutout (evenodd = hollow center) -->
+  <path fill-rule="evenodd" fill="#1C2D85" d="
+    M 12 44 L 38 44 L 50 62 L 62 44 L 88 44 L 88 67 L 50 91 L 12 67 Z
+    M 21 52 L 38 52 L 50 70 L 62 52 L 79 52 L 79 67 L 50 83 L 21 67 Z
+  "/>
+</svg>

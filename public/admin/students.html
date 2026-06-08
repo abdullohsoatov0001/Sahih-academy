@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O'quvchilar — SAHIH Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo-icon">S</div>
+    <div class="sidebar-logo-text">SAHIH <span>Academy</span><br/><small>Boshqaruv paneli</small></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Asosiy</div>
+    <a href="/admin/dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="/admin/students.html" class="nav-item active"><span class="nav-icon">👨‍🎓</span> O'quvchilar</a>
+    <a href="/admin/courses.html" class="nav-item"><span class="nav-icon">📚</span> Kurslar</a>
+    <a href="/admin/attendance.html" class="nav-item"><span class="nav-icon">✅</span> Davomat</a>
+    <a href="/admin/payments.html" class="nav-item"><span class="nav-icon">💰</span> To'lovlar</a>
+    <div class="nav-section-label">Tahlil</div>
+    <a href="/admin/analytics.html" class="nav-item"><span class="nav-icon">📈</span> Analitika</a>
+    <a href="/admin/leads.html" class="nav-item"><span class="nav-icon">📋</span> Arizalar</a>
+    <div class="nav-section-label">Sozlamalar</div>
+    <a href="/admin/users.html" class="nav-item"><span class="nav-icon">👥</span> Foydalanuvchilar</a>
+    <a href="/" class="nav-item" target="_blank"><span class="nav-icon">🌐</span> Sayt</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="user-avatar" id="sidebarUserInit">A</div>
+      <div class="user-details"><strong id="sidebarUserName">Admin</strong><span id="sidebarUserRole">Administrator</span></div>
+    </div>
+    <button class="btn-logout" onclick="logout()">🚪 Chiqish</button>
+  </div>
+</aside>
+
+<div class="main-content">
+  <header class="topbar">
+    <button class="hamburger-btn" id="hamburgerBtn"><span></span><span></span><span></span></button>
+    <span class="topbar-title">O'quvchilar</span>
+    <div class="topbar-right">
+      <button class="btn btn-primary" onclick="openModal('addStudentModal')">+ Yangi o'quvchi</button>
+    </div>
+  </header>
+
+  <div class="page-content">
+    <div class="card">
+      <div class="card-header">
+        <h3>Barcha o'quvchilar</h3>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Ism yoki telefon..." oninput="filterStudents()" />
+          </div>
+          <select class="filter" id="statusFilter" onchange="filterStudents()">
+            <option value="">Barcha holatlar</option>
+            <option value="active">Faol</option>
+            <option value="inactive">Nofaol</option>
+            <option value="graduated">Bitirgan</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>O'quvchi</th><th>Telefon</th><th>Ota-onasi</th>
+              <th>Kurslar</th><th>Qo'shilgan</th><th>Holat</th><th>Amallar</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody">
+            <tr><td colspan="8"><div class="loading"><div class="spinner"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD STUDENT MODAL -->
+<div class="modal-overlay" id="addStudentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Yangi o'quvchi qo'shish</h3>
+      <button class="modal-close" onclick="closeModal('addStudentModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label>Ism Familiya *</label><input class="form-control" id="s_name" placeholder="To'liq ism" /></div>
+        <div class="form-group"><label>Telefon *</label><input class="form-control" id="s_phone" placeholder="+998 90 000 00 00" /></div>
+      </div>
+      <div class="form-group"><label>Email</label><input class="form-control" id="s_email" placeholder="email@example.com" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Ota/Onasining ismi</label><input class="form-control" id="s_pname" placeholder="Ism Familiya" /></div>
+        <div class="form-group"><label>Ota/Ona telefoni</label><input class="form-control" id="s_pphone" placeholder="+998 90 000 00 00" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Tug'ilgan sana</label><input class="form-control" id="s_dob" type="date" /></div>
+        <div class="form-group"><label>Manzil</label><input class="form-control" id="s_address" placeholder="Shahar, tuman" /></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('addStudentModal')">Bekor qilish</button>
+      <button class="btn btn-primary" onclick="addStudent()">Saqlash</button>
+    </div>
+  </div>
+</div>
+
+<!-- ENROLL MODAL -->
+<div class="modal-overlay" id="enrollModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Kursga yozish</h3>
+      <button class="modal-close" onclick="closeModal('enrollModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px">O'quvchi: <strong id="enrollStudentName"></strong></p>
+      <div class="form-group"><label>Kurs *</label>
+        <select class="form-control" id="enrollCourseId"></select>
+      </div>
+      <div class="form-group"><label>Boshlanish sanasi</label><input class="form-control" id="enrollDate" type="date" /></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('enrollModal')">Bekor qilish</button>
+      <button class="btn btn-primary" onclick="enrollStudent()">Yozish</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/js/admin-common.js"></script>
+<script>
+requireAuth(); initUserDisplay(); initSidebar();
+
+let allStudents = [];
+let courses = [];
+let enrollTargetId = null;
+
+async function loadStudents() {
+  const res = await api('/students');
+  allStudents = await res.json();
+  renderStudents(allStudents);
+}
+
+async function loadCourses() {
+  const res = await api('/courses');
+  courses = await res.json();
+}
+
+function renderStudents(list) {
+  const tbody = document.getElementById('studentsTableBody');
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">😕 <p>O'quvchilar topilmadi</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map((s, i) => `
+    <tr>
+      <td style="color:var(--text-muted)">${i + 1}</td>
+      <td><div class="student-name"><div class="avatar">${s.full_name.charAt(0)}</div><div><strong>${s.full_name}</strong></div></div></td>
+      <td>${s.phone}</td>
+      <td>${s.parent_name || '—'}</td>
+      <td><span style="background:var(--gold-pale);color:var(--gold);padding:3px 8px;border-radius:12px;font-size:12px;font-weight:600">${s.course_count || 0} kurs</span></td>
+      <td>${fmtDate(s.created_at)}</td>
+      <td><span class="badge badge-${s.status}">${s.status === 'active' ? '✅ Faol' : s.status === 'inactive' ? '⛔ Nofaol' : s.status === 'graduated' ? '🎓 Bitirgan' : s.status}</span></td>
+      <td>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-outline btn-sm btn-icon-only" title="Kursga yozish" onclick="openEnroll(${s.id}, '${s.full_name}')">📚</button>
+          <a href="/admin/student-detail.html?id=${s.id}" class="btn btn-outline btn-sm btn-icon-only" title="Ko'rish">👁</a>
+          <button class="btn btn-danger btn-sm btn-icon-only" title="O'chirish" onclick="deleteStudent(${s.id})">🗑</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function filterStudents() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const st = document.getElementById('statusFilter').value;
+  const filtered = allStudents.filter(s =>
+    (!q || s.full_name.toLowerCase().includes(q) || s.phone.includes(q)) &&
+    (!st || s.status === st)
+  );
+  renderStudents(filtered);
+}
+
+async function addStudent() {
+  const body = {
+    full_name: document.getElementById('s_name').value.trim(),
+    phone: document.getElementById('s_phone').value.trim(),
+    email: document.getElementById('s_email').value.trim(),
+    parent_name: document.getElementById('s_pname').value.trim(),
+    parent_phone: document.getElementById('s_pphone').value.trim(),
+    date_of_birth: document.getElementById('s_dob').value,
+    address: document.getElementById('s_address').value.trim(),
+  };
+  if (!body.full_name || !body.phone) { toast("Ism va telefon majburiy!", 'error'); return; }
+  const res = await api('/students', { method: 'POST', body });
+  if (res?.ok) {
+    toast("O'quvchi qo'shildi!");
+    closeModal('addStudentModal');
+    loadStudents();
+    document.querySelectorAll('#addStudentModal .form-control').forEach(el => el.value = '');
+  } else {
+    toast("Xatolik yuz berdi", 'error');
+  }
+}
+
+function openEnroll(id, name) {
+  enrollTargetId = id;
+  document.getElementById('enrollStudentName').textContent = name;
+  document.getElementById('enrollDate').value = new Date().toISOString().split('T')[0];
+  const sel = document.getElementById('enrollCourseId');
+  sel.innerHTML = courses.map(c => `<option value="${c.id}">${subjectEmoji[c.subject]} ${c.name} — ${fmtMoney(c.price_monthly)}/oy</option>`).join('');
+  openModal('enrollModal');
+}
+
+async function enrollStudent() {
+  const course_id = document.getElementById('enrollCourseId').value;
+  const start_date = document.getElementById('enrollDate').value;
+  const res = await api(`/students/${enrollTargetId}/enroll`, { method: 'POST', body: { course_id, start_date } });
+  if (res?.ok) { toast("Kursga yozildi!"); closeModal('enrollModal'); loadStudents(); }
+  else { const d = await res.json(); toast(d.error || 'Xatolik', 'error'); }
+}
+
+async function deleteStudent(id) {
+  if (!confirm("Haqiqatan ham o'chirmoqchimisiz?")) return;
+  const res = await api(`/students/${id}`, { method: 'DELETE' });
+  if (res?.ok) { toast("O'chirildi"); loadStudents(); }
+}
+
+loadStudents();
+loadCourses();
+</script>
+</body>
+</html>

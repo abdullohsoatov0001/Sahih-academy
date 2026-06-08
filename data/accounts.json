@@ -1,0 +1,841 @@
+[
+  {
+    "id": "1",
+    "login": "admin",
+    "password": "admin123",
+    "role": "admin",
+    "name": "Administrator",
+    "studentId": null,
+    "createdAt": "2026-01-01"
+  },
+  {
+    "id": "2",
+    "login": "menejer",
+    "password": "manager123",
+    "role": "manager",
+    "name": "Menejer",
+    "studentId": null,
+    "createdAt": "2026-01-01"
+  },
+  {
+    "id": "3",
+    "login": "murod",
+    "password": "teacher123",
+    "role": "teacher",
+    "name": "Murod Aliyev",
+    "studentId": null,
+    "createdAt": "2026-01-01"
+  },
+  {
+    "id": "4",
+    "login": "parent1",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Behruz Rahimov",
+    "phone": "+998 90 123 45 67",
+    "studentId": 1,
+    "createdAt": "2026-01-01"
+  },
+  {
+    "id": "5",
+    "login": "sherzod",
+    "password": "student123",
+    "role": "student",
+    "name": "Sherzod Mirzayev",
+    "studentId": 3,
+    "createdAt": "2026-01-01"
+  },
+  {
+    "id": "1780575187093",
+    "login": "behruz123",
+    "password": "091938",
+    "role": "student",
+    "name": "Behruz Obudjonov",
+    "studentId": 999999,
+    "createdAt": "2026-06-04"
+  },
+  {
+    "id": "1780575244551",
+    "login": "navruza1",
+    "password": "Navruza1234@",
+    "role": "parent",
+    "name": "Navruza Soatova",
+    "phone": "+998 91 234 56 78",
+    "studentId": 999999,
+    "createdAt": "2026-06-04"
+  },
+  {
+    "id": "1780726282383",
+    "login": "islom123",
+    "password": "islom123",
+    "role": "teacher",
+    "name": "Islom",
+    "studentId": null,
+    "createdAt": "2026-06-06"
+  },
+  {
+    "id": "1780728367314",
+    "login": "abdulloh123",
+    "password": "abdulloh1234@",
+    "role": "student",
+    "name": "Abdulloh Saatov",
+    "studentId": 123091,
+    "createdAt": "2026-06-06"
+  },
+  {
+    "id": "1780728467836",
+    "login": "mohida123",
+    "password": "mohida1234@",
+    "role": "parent",
+    "name": "Mohida Xakimova",
+    "phone": "+998 93 456 78 90",
+    "studentId": 123091,
+    "createdAt": "2026-06-06"
+  },
+  {
+    "id": "17808435448460t",
+    "login": "dilnoza_t",
+    "password": "teacher123",
+    "role": "teacher",
+    "name": "Dilnoza Karimova",
+    "studentId": null,
+    "createdAt": "2026-01-05"
+  },
+  {
+    "id": "17808435448471t",
+    "login": "aziz_t",
+    "password": "teacher123",
+    "role": "teacher",
+    "name": "Aziz Yusupov",
+    "studentId": null,
+    "createdAt": "2026-02-07"
+  },
+  {
+    "id": "17808435448472t",
+    "login": "gulnoza_t",
+    "password": "teacher123",
+    "role": "teacher",
+    "name": "Gulnoza Rashidova",
+    "studentId": null,
+    "createdAt": "2026-03-09"
+  },
+  {
+    "id": "17808435448473t",
+    "login": "sardor_t",
+    "password": "teacher123",
+    "role": "teacher",
+    "name": "Sardor Nazarov",
+    "studentId": null,
+    "createdAt": "2026-04-11"
+  },
+  {
+    "id": "17808435448474t",
+    "login": "kamila_t",
+    "password": "teacher123",
+    "role": "teacher",
+    "name": "Kamila Saidova",
+    "studentId": null,
+    "createdAt": "2026-05-13"
+  },
+  {
+    "id": "17808435448475t",
+    "login": "rustam_t",
+    "password": "teacher123",
+    "role": "teacher",
+    "name": "Rustam Tursunov",
+    "studentId": null,
+    "createdAt": "2026-01-15"
+  },
+  {
+    "id": "1780843544847201",
+    "login": "dilnoza300",
+    "password": "student123",
+    "role": "student",
+    "name": "Dilnoza Rashidova",
+    "studentId": 200200,
+    "createdAt": "2026-01-05"
+  },
+  {
+    "id": "1780843544847201p",
+    "login": "ota_dilnoza300",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Rustam Shokirov",
+    "phone": "+998 98 723 81 53",
+    "studentId": 200200,
+    "createdAt": "2026-01-05"
+  },
+  {
+    "id": "1780843544847202",
+    "login": "sardor301",
+    "password": "student123",
+    "role": "student",
+    "name": "Sardor Sodiqov",
+    "studentId": 200201,
+    "createdAt": "2026-01-16"
+  },
+  {
+    "id": "1780843544847203",
+    "login": "temur302",
+    "password": "student123",
+    "role": "student",
+    "name": "Temur Nuriddinov",
+    "studentId": 200202,
+    "createdAt": "2026-01-24"
+  },
+  {
+    "id": "1780843544847203p",
+    "login": "ota_temur302",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Oydin Aliyeva",
+    "phone": "+998 92 789 50 88",
+    "studentId": 200202,
+    "createdAt": "2026-01-24"
+  },
+  {
+    "id": "1780843544847204",
+    "login": "abbos303",
+    "password": "student123",
+    "role": "student",
+    "name": "Abbos Mirzayev",
+    "studentId": 200203,
+    "createdAt": "2026-01-04"
+  },
+  {
+    "id": "1780843544847205",
+    "login": "barno304",
+    "password": "student123",
+    "role": "student",
+    "name": "Barno Nuriddinova",
+    "studentId": 200204,
+    "createdAt": "2026-01-02"
+  },
+  {
+    "id": "1780843544847205p",
+    "login": "ota_barno304",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Aziz Karimov",
+    "phone": "+998 90 207 67 47",
+    "studentId": 200204,
+    "createdAt": "2026-01-02"
+  },
+  {
+    "id": "1780843544847206",
+    "login": "barno305",
+    "password": "student123",
+    "role": "student",
+    "name": "Barno Rahimova",
+    "studentId": 200205,
+    "createdAt": "2026-02-11"
+  },
+  {
+    "id": "1780843544847206p",
+    "login": "ota_barno305",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Jasur Mirzayev",
+    "phone": "+998 93 677 24 60",
+    "studentId": 200205,
+    "createdAt": "2026-02-11"
+  },
+  {
+    "id": "1780843544847207",
+    "login": "elina306",
+    "password": "student123",
+    "role": "student",
+    "name": "Elina Jo'rayeva",
+    "studentId": 200206,
+    "createdAt": "2026-02-19"
+  },
+  {
+    "id": "1780843544847208",
+    "login": "feruza307",
+    "password": "student123",
+    "role": "student",
+    "name": "Feruza Ergasheva",
+    "studentId": 200207,
+    "createdAt": "2026-02-25"
+  },
+  {
+    "id": "1780843544847208p",
+    "login": "ota_feruza307",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Ibrohim Yusupov",
+    "phone": "+998 96 827 43 44",
+    "studentId": 200207,
+    "createdAt": "2026-02-25"
+  },
+  {
+    "id": "1780843544847209",
+    "login": "ulugbek308",
+    "password": "student123",
+    "role": "student",
+    "name": "Ulug'bek Nuriddinov",
+    "studentId": 200208,
+    "createdAt": "2026-02-27"
+  },
+  {
+    "id": "1780843544847210",
+    "login": "xushnuda309",
+    "password": "student123",
+    "role": "student",
+    "name": "Xushnuda Tursunova",
+    "studentId": 200209,
+    "createdAt": "2026-02-22"
+  },
+  {
+    "id": "1780843544847210p",
+    "login": "ota_xushnuda309",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Rustam Saidov",
+    "phone": "+998 90 280 53 62",
+    "studentId": 200209,
+    "createdAt": "2026-02-22"
+  },
+  {
+    "id": "1780843544847211",
+    "login": "aziza310",
+    "password": "student123",
+    "role": "student",
+    "name": "Aziza Mirzayeva",
+    "studentId": 200210,
+    "createdAt": "2026-02-09"
+  },
+  {
+    "id": "1780843544847212",
+    "login": "oydin311",
+    "password": "student123",
+    "role": "student",
+    "name": "Oydin Rashidova",
+    "studentId": 200211,
+    "createdAt": "2026-02-14"
+  },
+  {
+    "id": "1780843544847212p",
+    "login": "ota_oydin311",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Ibrohim Rahimov",
+    "phone": "+998 93 237 24 80",
+    "studentId": 200211,
+    "createdAt": "2026-02-14"
+  },
+  {
+    "id": "1780843544847213",
+    "login": "sabina312",
+    "password": "student123",
+    "role": "student",
+    "name": "Sabina Nuriddinova",
+    "studentId": 200212,
+    "createdAt": "2026-03-19"
+  },
+  {
+    "id": "1780843544847213p",
+    "login": "ota_sabina312",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Qodirjon Abdullayev",
+    "phone": "+998 95 529 67 16",
+    "studentId": 200212,
+    "createdAt": "2026-03-19"
+  },
+  {
+    "id": "1780843544847214",
+    "login": "aziz313",
+    "password": "student123",
+    "role": "student",
+    "name": "Aziz Saidov",
+    "studentId": 200213,
+    "createdAt": "2026-03-22"
+  },
+  {
+    "id": "1780843544847215",
+    "login": "temur314",
+    "password": "student123",
+    "role": "student",
+    "name": "Temur Mirzayev",
+    "studentId": 200214,
+    "createdAt": "2026-03-13"
+  },
+  {
+    "id": "1780843544847215p",
+    "login": "ota_temur314",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Barno Aliyeva",
+    "phone": "+998 90 130 49 44",
+    "studentId": 200214,
+    "createdAt": "2026-03-13"
+  },
+  {
+    "id": "1780843544847216",
+    "login": "sabina315",
+    "password": "student123",
+    "role": "student",
+    "name": "Sabina Abdullayeva",
+    "studentId": 200215,
+    "createdAt": "2026-03-12"
+  },
+  {
+    "id": "1780843544847217",
+    "login": "tamila316",
+    "password": "student123",
+    "role": "student",
+    "name": "Tamila Nazarova",
+    "studentId": 200216,
+    "createdAt": "2026-03-11"
+  },
+  {
+    "id": "1780843544847217p",
+    "login": "ota_tamila316",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Farrux Shokirov",
+    "phone": "+998 94 431 16 34",
+    "studentId": 200216,
+    "createdAt": "2026-03-11"
+  },
+  {
+    "id": "1780843544847218",
+    "login": "murodjon317",
+    "password": "student123",
+    "role": "student",
+    "name": "Murodjon Qosimov",
+    "studentId": 200217,
+    "createdAt": "2026-03-19"
+  },
+  {
+    "id": "1780843544847219",
+    "login": "polat318",
+    "password": "student123",
+    "role": "student",
+    "name": "Po'lat Yusupov",
+    "studentId": 200218,
+    "createdAt": "2026-03-16"
+  },
+  {
+    "id": "1780843544847219p",
+    "login": "ota_polat318",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Iroda Saidova",
+    "phone": "+998 94 182 80 52",
+    "studentId": 200218,
+    "createdAt": "2026-03-16"
+  },
+  {
+    "id": "1780843544847220",
+    "login": "aziz319",
+    "password": "student123",
+    "role": "student",
+    "name": "Aziz Nuriddinov",
+    "studentId": 200219,
+    "createdAt": "2026-03-19"
+  },
+  {
+    "id": "1780843544847221",
+    "login": "hilola320",
+    "password": "student123",
+    "role": "student",
+    "name": "Hilola Nazarova",
+    "studentId": 200220,
+    "createdAt": "2026-04-02"
+  },
+  {
+    "id": "1780843544847221p",
+    "login": "ota_hilola320",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Xurshid Rashidov",
+    "phone": "+998 94 777 82 92",
+    "studentId": 200220,
+    "createdAt": "2026-04-02"
+  },
+  {
+    "id": "1780843544847222",
+    "login": "nodir321",
+    "password": "student123",
+    "role": "student",
+    "name": "Nodir Karimov",
+    "studentId": 200221,
+    "createdAt": "2026-04-03"
+  },
+  {
+    "id": "1780843544847223",
+    "login": "rayhona322",
+    "password": "student123",
+    "role": "student",
+    "name": "Rayhona Rahimova",
+    "studentId": 200222,
+    "createdAt": "2026-04-17"
+  },
+  {
+    "id": "1780843544847223p",
+    "login": "ota_rayhona322",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Bekzod Jo'rayev",
+    "phone": "+998 95 771 31 22",
+    "studentId": 200222,
+    "createdAt": "2026-04-17"
+  },
+  {
+    "id": "1780843544847224",
+    "login": "zafar323",
+    "password": "student123",
+    "role": "student",
+    "name": "Zafar Saidov",
+    "studentId": 200223,
+    "createdAt": "2026-04-19"
+  },
+  {
+    "id": "1780843544847225",
+    "login": "umida324",
+    "password": "student123",
+    "role": "student",
+    "name": "Umida Saidova",
+    "studentId": 200224,
+    "createdAt": "2026-04-07"
+  },
+  {
+    "id": "1780843544847225p",
+    "login": "ota_umida324",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Ibrohim Rashidov",
+    "phone": "+998 90 752 20 13",
+    "studentId": 200224,
+    "createdAt": "2026-04-07"
+  },
+  {
+    "id": "1780843544847226",
+    "login": "nilufar325",
+    "password": "student123",
+    "role": "student",
+    "name": "Nilufar Shokirova",
+    "studentId": 200225,
+    "createdAt": "2026-04-17"
+  },
+  {
+    "id": "1780843544847227",
+    "login": "charos326",
+    "password": "student123",
+    "role": "student",
+    "name": "Charos Rashidova",
+    "studentId": 200226,
+    "createdAt": "2026-04-04"
+  },
+  {
+    "id": "1780843544847227p",
+    "login": "ota_charos326",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Rustam Rahimov",
+    "phone": "+998 97 617 95 31",
+    "studentId": 200226,
+    "createdAt": "2026-04-04"
+  },
+  {
+    "id": "1780843544847228",
+    "login": "qodirjon327",
+    "password": "student123",
+    "role": "student",
+    "name": "Qodirjon Yoldoshev",
+    "studentId": 200227,
+    "createdAt": "2026-04-17"
+  },
+  {
+    "id": "1780843544847229",
+    "login": "davron328",
+    "password": "student123",
+    "role": "student",
+    "name": "Davron Karimov",
+    "studentId": 200228,
+    "createdAt": "2026-04-15"
+  },
+  {
+    "id": "1780843544847229p",
+    "login": "ota_davron328",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Sevinch Rashidova",
+    "phone": "+998 97 842 62 54",
+    "studentId": 200228,
+    "createdAt": "2026-04-15"
+  },
+  {
+    "id": "1780843544847230",
+    "login": "vohid329",
+    "password": "student123",
+    "role": "student",
+    "name": "Vohid Qosimov",
+    "studentId": 200229,
+    "createdAt": "2026-04-08"
+  },
+  {
+    "id": "1780843544847231",
+    "login": "kamila330",
+    "password": "student123",
+    "role": "student",
+    "name": "Kamila Mirzayeva",
+    "studentId": 200230,
+    "createdAt": "2026-05-15"
+  },
+  {
+    "id": "1780843544847231p",
+    "login": "ota_kamila330",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Abbos Karimov",
+    "phone": "+998 95 565 14 55",
+    "studentId": 200230,
+    "createdAt": "2026-05-15"
+  },
+  {
+    "id": "1780843544847232",
+    "login": "rustam331",
+    "password": "student123",
+    "role": "student",
+    "name": "Rustam Nazarov",
+    "studentId": 200231,
+    "createdAt": "2026-05-15"
+  },
+  {
+    "id": "1780843544847233",
+    "login": "olimjon332",
+    "password": "student123",
+    "role": "student",
+    "name": "Olimjon Shokirov",
+    "studentId": 200232,
+    "createdAt": "2026-05-02"
+  },
+  {
+    "id": "1780843544847233p",
+    "login": "ota_olimjon332",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Gulnoza Saidova",
+    "phone": "+998 94 456 51 70",
+    "studentId": 200232,
+    "createdAt": "2026-05-02"
+  },
+  {
+    "id": "1780843544847234",
+    "login": "nodir333",
+    "password": "student123",
+    "role": "student",
+    "name": "Nodir Nazarov",
+    "studentId": 200233,
+    "createdAt": "2026-05-10"
+  },
+  {
+    "id": "1780843544847235",
+    "login": "mahliyo334",
+    "password": "student123",
+    "role": "student",
+    "name": "Mahliyo Tursunova",
+    "studentId": 200234,
+    "createdAt": "2026-05-15"
+  },
+  {
+    "id": "1780843544847235p",
+    "login": "ota_mahliyo334",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Jasur Jo'rayev",
+    "phone": "+998 98 261 12 44",
+    "studentId": 200234,
+    "createdAt": "2026-05-15"
+  },
+  {
+    "id": "1780843544847236",
+    "login": "jasmina335",
+    "password": "student123",
+    "role": "student",
+    "name": "Jasmina Rahimova",
+    "studentId": 200235,
+    "createdAt": "2026-05-14"
+  },
+  {
+    "id": "1780843544847237",
+    "login": "davron336",
+    "password": "student123",
+    "role": "student",
+    "name": "Davron Ergashev",
+    "studentId": 200236,
+    "createdAt": "2026-05-14"
+  },
+  {
+    "id": "1780843544847237p",
+    "login": "ota_davron336",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Nilufar Shokirova",
+    "phone": "+998 91 541 77 42",
+    "studentId": 200236,
+    "createdAt": "2026-05-14"
+  },
+  {
+    "id": "1780843544847238",
+    "login": "barno337",
+    "password": "student123",
+    "role": "student",
+    "name": "Barno Yoldosheva",
+    "studentId": 200237,
+    "createdAt": "2026-05-12"
+  },
+  {
+    "id": "1780843544848239",
+    "login": "zarina338",
+    "password": "student123",
+    "role": "student",
+    "name": "Zarina Xolmatova",
+    "studentId": 200238,
+    "createdAt": "2026-05-06"
+  },
+  {
+    "id": "1780843544848239p",
+    "login": "ota_zarina338",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Elyor Yoldoshev",
+    "phone": "+998 92 178 29 28",
+    "studentId": 200238,
+    "createdAt": "2026-05-06"
+  },
+  {
+    "id": "1780843544848240",
+    "login": "rustam339",
+    "password": "student123",
+    "role": "student",
+    "name": "Rustam Mirzayev",
+    "studentId": 200239,
+    "createdAt": "2026-05-21"
+  },
+  {
+    "id": "1780843544848241",
+    "login": "aziza340",
+    "password": "student123",
+    "role": "student",
+    "name": "Aziza Yusupova",
+    "studentId": 200240,
+    "createdAt": "2026-05-03"
+  },
+  {
+    "id": "1780843544848241p",
+    "login": "ota_aziza340",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Jasur Rahimov",
+    "phone": "+998 96 745 99 60",
+    "studentId": 200240,
+    "createdAt": "2026-05-03"
+  },
+  {
+    "id": "1780843544848242",
+    "login": "elyor341",
+    "password": "student123",
+    "role": "student",
+    "name": "Elyor Nazarov",
+    "studentId": 200241,
+    "createdAt": "2026-05-08"
+  },
+  {
+    "id": "1780843544848243",
+    "login": "jasur342",
+    "password": "student123",
+    "role": "student",
+    "name": "Jasur Nuriddinov",
+    "studentId": 200242,
+    "createdAt": "2026-06-06"
+  },
+  {
+    "id": "1780843544848243p",
+    "login": "ota_jasur342",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Oydin Rashidova",
+    "phone": "+998 98 292 79 72",
+    "studentId": 200242,
+    "createdAt": "2026-06-06"
+  },
+  {
+    "id": "1780843544848244",
+    "login": "gulnoza343",
+    "password": "student123",
+    "role": "student",
+    "name": "Gulnoza Qosimova",
+    "studentId": 200243,
+    "createdAt": "2026-06-22"
+  },
+  {
+    "id": "1780843544848245",
+    "login": "kamila344",
+    "password": "student123",
+    "role": "student",
+    "name": "Kamila Xolmatova",
+    "studentId": 200244,
+    "createdAt": "2026-06-20"
+  },
+  {
+    "id": "1780843544848245p",
+    "login": "ota_kamila344",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Komil Rahimov",
+    "phone": "+998 90 302 16 84",
+    "studentId": 200244,
+    "createdAt": "2026-06-20"
+  },
+  {
+    "id": "1780843544848246",
+    "login": "xushnuda345",
+    "password": "student123",
+    "role": "student",
+    "name": "Xushnuda Ergasheva",
+    "studentId": 200245,
+    "createdAt": "2026-06-08"
+  },
+  {
+    "id": "1780843544848247",
+    "login": "xushnuda346",
+    "password": "student123",
+    "role": "student",
+    "name": "Xushnuda Ergasheva",
+    "studentId": 200246,
+    "createdAt": "2026-06-12"
+  },
+  {
+    "id": "1780843544848247p",
+    "login": "ota_xushnuda346",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Xurshid Jo'rayev",
+    "phone": "+998 90 178 20 60",
+    "studentId": 200246,
+    "createdAt": "2026-06-12"
+  },
+  {
+    "id": "1780843544848248",
+    "login": "kamila347",
+    "password": "student123",
+    "role": "student",
+    "name": "Kamila Ergasheva",
+    "studentId": 200247,
+    "createdAt": "2026-06-15"
+  },
+  {
+    "id": "1780900429262",
+    "login": "moxida123",
+    "password": "moxida123",
+    "role": "parent",
+    "name": "Mohida Xakimova",
+    "studentId": 3,
+    "createdAt": "2026-06-08",
+    "phone": "+998998417838"
+  }
+]

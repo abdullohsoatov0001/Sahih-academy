@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAHIH Academy — Ingliz, Rus, Arab tili va Matematika</title>
+  <meta name="description" content="SAHIH Academy — Toshkentdagi zamonaviy ta'lim markazi. Ingliz, rus, arab tili va matematika kurslari." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css" />
+  <style>
+    html { scroll-behavior: smooth; }
+    .nav-mobile { display: none; position: fixed; top: 72px; left: 0; right: 0; background: var(--primary-dark); padding: 20px; border-bottom: 1px solid rgba(201,162,39,.2); z-index: 99; }
+    .nav-mobile.open { display: flex; flex-direction: column; gap: 16px; }
+    .nav-mobile a { color: rgba(255,255,255,.8); font-size: 15px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">S</div>
+      <div class="nav-logo-text">SAHIH <span>Academy</span></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#courses">Kurslar</a></li>
+      <li><a href="#benefits">Afzalliklar</a></li>
+      <li><a href="#testimonials">Sharhlar</a></li>
+      <li><a href="#contact">Aloqa</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="/login.html" class="btn btn-outline btn-sm">Kirish</a>
+      <a href="#contact" class="btn btn-primary btn-sm">Ro'yxatdan o'tish</a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <a href="#courses" onclick="toggleMenu()">Kurslar</a>
+  <a href="#benefits" onclick="toggleMenu()">Afzalliklar</a>
+  <a href="#testimonials" onclick="toggleMenu()">Sharhlar</a>
+  <a href="#contact" onclick="toggleMenu()">Aloqa</a>
+  <a href="/login.html">Kirish</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">🎓 Toshkentdagi #1 Ta'lim Markazi</div>
+        <h1>Kelajagingizni<br/><span>Bilim</span> bilan Quring</h1>
+        <p>SAHIH Academy — ingliz, rus, arab tili va matematika bo'yicha professional kurslar. Tajribali o'qituvchilar, zamonaviy metodlar va kafolatlangan natijalar.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-primary btn-lg">Bepul Sinov Darsi</a>
+          <a href="#courses" class="btn btn-outline btn-lg">Kurslarni Ko'rish</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>500+</strong><span>O'quvchi</span></div>
+          <div class="hero-stat"><strong>15+</strong><span>O'qituvchi</span></div>
+          <div class="hero-stat"><strong>4</strong><span>Yo'nalish</span></div>
+          <div class="hero-stat"><strong>95%</strong><span>Muvaffaqiyat</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div class="hero-card-icon english">🇬🇧</div>
+            <div><h4>English A1 → B2</h4><p>12 o'quvchi • Murod muallim</p></div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div>
+          <p style="font-size:12px;color:rgba(255,255,255,.5);margin-top:6px">78% davomiyligi</p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div class="hero-card-icon arabic">📖</div>
+            <div><h4>Arab tili — Qur'on</h4><p>18 o'quvchi • Jasur muallim</p></div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:92%"></div></div>
+          <p style="font-size:12px;color:rgba(255,255,255,.5);margin-top:6px">92% davomiyligi</p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div class="hero-card-icon math">📐</div>
+            <div><h4>Matematika — DTM</h4><p>10 o'quvchi • Nodira muallima</p></div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+          <p style="font-size:12px;color:rgba(255,255,255,.5);margin-top:6px">85% davomiyligi</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="section courses" id="courses">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Kurslarimiz</div>
+      <h2 class="section-title">Qaysi Yo'nalishni Tanlaysiz?</h2>
+      <p class="section-subtitle">Har bir yo'nalish bo'yicha boshlang'ich, o'rta va yuqori darajali guruhlar mavjud.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        <div class="course-icon english">🇬🇧</div>
+        <h3>Ingliz Tili</h3>
+        <p>A1 dan C1 gacha. IELTS va TOEFL tayyorgarlik. Speaking, writing, grammar va listening.</p>
+        <div class="course-meta">
+          <div class="course-meta-item">⏱ 3–6 oy</div>
+          <div class="course-meta-item">👥 8–15 kishi</div>
+          <div class="course-meta-item">📅 Hafta 3 kun</div>
+        </div>
+        <div class="course-price">
+          <div><strong>450 000 — 550 000 so'm</strong><span> / oy</span></div>
+          <span style="background:var(--gold-pale);color:var(--gold);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;">Ommabop</span>
+        </div>
+      </div>
+      <div class="course-card" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        <div class="course-icon russian">🇷🇺</div>
+        <h3>Rus Tili</h3>
+        <p>Kirill alifbosi, grammatika, suhbat va yozish. Ish va ta'lim uchun rus tili.</p>
+        <div class="course-meta">
+          <div class="course-meta-item">⏱ 3–4 oy</div>
+          <div class="course-meta-item">👥 8–15 kishi</div>
+          <div class="course-meta-item">📅 Hafta 2–3 kun</div>
+        </div>
+        <div class="course-price">
+          <div><strong>400 000 so'm</strong><span> / oy</span></div>
+          <span style="background:#FFF0F0;color:#EF4444;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;">Yangi</span>
+        </div>
+      </div>
+      <div class="course-card" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        <div class="course-icon arabic">📖</div>
+        <h3>Arab Tili</h3>
+        <p>Qur'on o'qish, tajvid qoidalari va modern arab tili. Boshlang'ich va o'rta darajalar.</p>
+        <div class="course-meta">
+          <div class="course-meta-item">⏱ 3–6 oy</div>
+          <div class="course-meta-item">👥 10–20 kishi</div>
+          <div class="course-meta-item">📅 Har kuni / Hafta 3</div>
+        </div>
+        <div class="course-price">
+          <div><strong>350 000 — 480 000 so'm</strong><span> / oy</span></div>
+        </div>
+      </div>
+      <div class="course-card" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        <div class="course-icon mathematics">📐</div>
+        <h3>Matematika</h3>
+        <p>5–11 sinf matematika. Algebra, geometriya, DTM va olimpiada tayyorgarlik.</p>
+        <div class="course-meta">
+          <div class="course-meta-item">⏱ 3–6 oy</div>
+          <div class="course-meta-item">👥 8–12 kishi</div>
+          <div class="course-meta-item">📅 Hafta 3 kun</div>
+        </div>
+        <div class="course-price">
+          <div><strong>380 000 — 500 000 so'm</strong><span> / oy</span></div>
+          <span style="background:#FFFBEB;color:var(--gold);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;">DTM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="section" id="benefits">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Afzalliklar</div>
+      <h2 class="section-title">Nima Uchun SAHIH Academy?</h2>
+      <p class="section-subtitle">Biz shunchaki dars bermaymiz — natijaga erishtiramiz.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">🏆</div>
+        <h4>Tajribali O'qituvchilar</h4>
+        <p>Har bir o'qituvchi o'z sohasida 5+ yillik tajribaga ega va xalqaro sertifikatlarga ega.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">👨‍👩‍👧‍👦</div>
+        <h4>Kichik Guruhlar</h4>
+        <p>Guruhlarda 8–15 nafar o'quvchi. Har bir o'quvchiga individual e'tibor.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📊</div>
+        <h4>Natijalarni Kuzatish</h4>
+        <p>Ota-onalar har oyda o'zlarining farzandlari natijalarini onlayn ko'ra oladi.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🕐</div>
+        <h4>Qulay Jadval</h4>
+        <p>Ertalab, tushdan keyin va kechki guruhlar. Maktab jadvali bilan to'qnashmaydi.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">💡</div>
+        <h4>Zamonaviy Metodlar</h4>
+        <p>Kommunikativ yondashuv, interaktiv materiallar va real hayot vaziyatlari.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🎯</div>
+        <h4>Kafolatlangan Natija</h4>
+        <p>3 oy ichida natija bo'lmasa, pulni qaytaramiz. Bizning kafolatimiz.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📱</div>
+        <h4>Ota-Ona Nazorati</h4>
+        <p>SMS orqali davomat xabarlari. Har oy to'lov eslatlari.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🌐</div>
+        <h4>Sertifikat</h4>
+        <p>Kursni tamomlagan o'quvchilarga SAHIH Academy sertifikati beriladi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag" style="background:rgba(201,162,39,.15);color:var(--gold-light);">O'quvchilar fikri</div>
+      <h2 class="section-title" style="color:white;">Ular SAHIH Academy haqida nima deydi?</h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,.6);">500+ o'quvchimizning ba'zi fikrlari</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"6 oy ichida ingliz tilimni A1 dan B2 ga olib bordim. Murod muallimning dars berish uslubi juda samarali. Endi ishda inglizcha muzokaralar olib boraman!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div class="testimonial-info"><strong>Aziz Karimov</strong><span>Ingliz tili, B2 daraja</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"O'g'lim matematikadan DTM da 85 ball oldi. Nodira muallima har bir mavzuni shunchalik tushunarli tushuntiradiki, o'g'lim endi matematikani sevib qoldi."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">M</div>
+          <div class="testimonial-info"><strong>Malika Yusupova</strong><span>O'g'il o'quvchining onasi</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Arab tili kursidan juda mamnunman. 3 oyda Qur'on harflarini va tajvid qoidalarini o'rgandim. Jasur muallimga katta rahmat!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">F</div>
+          <div class="testimonial-info"><strong>Farida Toshmatova</strong><span>Arab tili, tajvid kursi</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="tag">Aloqa</div>
+        <h3>Bugun Ro'yxatdan O'ting</h3>
+        <p>Bepul sinov darsiga yoziling yoki savollaringizni yuboring. Administratorlarimiz 1 soat ichida javob beradi.</p>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div><strong>Manzil</strong><span>Toshkent shahri, Yunusobod tumani, Amir Temur ko'chasi 15-uy</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div><strong>Telefon</strong><span>+998 90 123 45 67<br/>+998 71 200 00 00</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div><strong>Ish vaqti</strong><span>Dushanba — Shanba: 08:00 — 20:00<br/>Yakshanba: 09:00 — 15:00</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div><strong>Email</strong><span>info@sahih.uz</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="form-card">
+          <h3>Ariza Yuborish</h3>
+          <p>Formani to'ldiring — biz siz bilan bog'lanamiz.</p>
+          <form id="regForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Ism Familiya *</label>
+                <input type="text" class="form-control" id="regName" placeholder="Abdulloh Rahimov" required />
+              </div>
+              <div class="form-group">
+                <label>Telefon *</label>
+                <input type="tel" class="form-control" id="regPhone" placeholder="+998 90 000 00 00" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email (ixtiyoriy)</label>
+              <input type="email" class="form-control" id="regEmail" placeholder="email@example.com" />
+            </div>
+            <div class="form-group">
+              <label>Qaysi kurs qiziqtiradi? *</label>
+              <select class="form-control" id="regCourse" required>
+                <option value="">Tanlang...</option>
+                <option value="english">Ingliz tili</option>
+                <option value="russian">Rus tili</option>
+                <option value="arabic">Arab tili</option>
+                <option value="mathematics">Matematika</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Xabar (ixtiyoriy)</label>
+              <textarea class="form-control" id="regMessage" rows="3" placeholder="Savol yoki qo'shimcha ma'lumot..."></textarea>
+            </div>
+            <div class="form-group" style="display:flex;align-items:center;gap:10px;">
+              <input type="checkbox" id="trialReq" style="width:auto;margin:0;" />
+              <label for="trialReq" style="margin:0;font-weight:400;color:var(--text-muted);">Bepul sinov darsiga yozilmoqchiman</label>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" id="regBtn">
+              Ariza Yuborish →
+            </button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon">✅</div>
+            <h4>Arizangiz qabul qilindi!</h4>
+            <p>Administratorlarimiz tez orada siz bilan bog'lanadi.<br/>Telefon: <strong>+998 90 123 45 67</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:12px">
+          <div class="nav-logo-icon">S</div>
+          <div class="nav-logo-text">SAHIH <span>Academy</span></div>
+        </div>
+        <p>Toshkentdagi zamonaviy ta'lim markazi. Ingliz, rus, arab tili va matematika kurslari. Sifatli ta'lim — kelajak uchun investitsiya.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Kurslar</h5>
+        <ul>
+          <li><a href="#courses">Ingliz tili</a></li>
+          <li><a href="#courses">Rus tili</a></li>
+          <li><a href="#courses">Arab tili</a></li>
+          <li><a href="#courses">Matematika</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Aloqa</h5>
+        <ul>
+          <li><a href="tel:+998901234567">+998 90 123 45 67</a></li>
+          <li><a href="mailto:info@sahih.uz">info@sahih.uz</a></li>
+          <li><a href="#contact">Ariza yuborish</a></li>
+          <li><a href="/login.html">Admin kirish</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 <span>SAHIH Academy</span>. Barcha huquqlar himoyalangan.</p>
+      <p>Toshkent, O'zbekiston</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navMobile').classList.toggle('open');
+}
+
+document.getElementById('regForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('regBtn');
+  btn.textContent = 'Yuborilmoqda...';
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        full_name: document.getElementById('regName').value,
+        phone: document.getElementById('regPhone').value,
+        email: document.getElementById('regEmail').value,
+        course_interest: document.getElementById('regCourse').value,
+        message: document.getElementById('regMessage').value,
+        trial_requested: document.getElementById('trialReq').checked
+      })
+    });
+    if (res.ok) {
+      document.getElementById('regForm').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    } else {
+      btn.textContent = 'Ariza Yuborish →';
+      btn.disabled = false;
+      alert('Xatolik yuz berdi. Iltimos qayta urinib ko\'ring.');
+    }
+  } catch {
+    btn.textContent = 'Ariza Yuborish →';
+    btn.disabled = false;
+    alert('Server bilan bog\'lanib bo\'lmadi.');
+  }
+});
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  const nb = document.querySelector('.navbar');
+  nb.style.boxShadow = window.scrollY > 20 ? '0 4px 30px rgba(0,0,0,.3)' : 'none';
+});
+</script>
+</body>
+</html>

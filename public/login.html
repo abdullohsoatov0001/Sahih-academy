@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirish — SAHIH Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0B2C5C;
+      --primary-light: #1A4A8A;
+      --primary-dark: #061A3A;
+      --gold: #C9A227;
+      --gold-light: #E8C84A;
+      --gold-pale: #FDF6DC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23C9A227' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .login-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    /* ── LOGO ── */
+    .login-logo {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .logo-icon {
+      width: 76px;
+      height: 76px;
+      background: var(--gold);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 36px;
+      color: var(--primary-dark);
+      margin: 0 auto 16px;
+      box-shadow: 0 8px 32px rgba(201,162,39,.4);
+    }
+    .login-logo h1 {
+      color: white;
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -.3px;
+    }
+    .login-logo h1 span { color: var(--gold); }
+    .login-logo p {
+      color: rgba(255,255,255,.55);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    /* ── CARD ── */
+    .login-card {
+      background: white;
+      border-radius: 24px;
+      padding: 36px 36px 32px;
+      box-shadow: 0 32px 80px rgba(0,0,0,.28);
+    }
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .card-sub {
+      color: #64748B;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    /* ── ROLE TABS ── */
+    .role-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .role-tab {
+      flex: 1;
+      min-width: 70px;
+      padding: 8px 6px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 10px;
+      background: #F7F9FC;
+      color: #64748B;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all .18s;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .role-tab:hover {
+      border-color: var(--gold);
+      color: var(--primary);
+      background: var(--gold-pale);
+    }
+    .role-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    /* ── FORM ── */
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+    .input-wrap { position: relative; }
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      background: #F7F9FC;
+      color: #0D1B2E;
+    }
+    .form-control:focus {
+      border-color: var(--gold);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(201,162,39,.12);
+    }
+    .input-wrap .toggle-pw {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #94A3B8;
+      font-size: 18px;
+      padding: 4px;
+      line-height: 1;
+      transition: color .2s;
+    }
+    .toggle-pw:hover { color: var(--primary); }
+    .input-pw { padding-right: 44px; }
+
+    .error-msg {
+      background: #FEF2F2;
+      color: #EF4444;
+      border: 1px solid #FECACA;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 14px;
+      background: var(--gold);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all .2s;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .btn-login:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(201,162,39,.35);
+    }
+    .btn-login:disabled {
+      opacity: .6;
+      cursor: default;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* ── DEMO SECTION ── */
+    .demo-section {
+      margin-top: 20px;
+      background: var(--gold-pale);
+      border: 1px solid rgba(201,162,39,.25);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .demo-section strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      margin-bottom: 10px;
+    }
+    .demo-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .demo-item {
+      background: white;
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all .15s;
+    }
+    .demo-item:hover {
+      border-color: var(--gold);
+      box-shadow: 0 2px 8px rgba(201,162,39,.15);
+    }
+    .demo-item .d-role {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .demo-item .d-creds {
+      font-size: 11px;
+      color: #64748B;
+      font-family: monospace;
+    }
+
+    /* ── BACK LINK ── */
+    .back-link {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .back-link a {
+      color: rgba(255,255,255,.6);
+      font-size: 13px;
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .back-link a:hover { color: var(--gold); }
+
+    /* ── SPINNER ── */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(6,26,58,.3);
+      border-top-color: var(--primary-dark);
+      border-radius: 50%;
+      animation: spin .6s linear infinite;
+      display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 480px) {
+      .login-card { padding: 28px 20px 24px; }
+      .demo-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-wrapper">
+    <div class="login-logo">
+      <div class="logo-icon">S</div>
+      <h1>SAHIH <span>Academy</span></h1>
+      <p>Boshqaruv tizimiga kirish</p>
+    </div>
+
+    <div class="login-card">
+      <h2 class="card-title">Tizimga kirish</h2>
+      <p class="card-sub">Rolni tanlang yoki ma'lumotlar kiriting</p>
+
+      <div class="role-tabs" id="roleTabs">
+        <button class="role-tab" data-email="admin@sahih.uz" data-pass="admin123">Administrator</button>
+        <button class="role-tab" data-email="menejer@sahih.uz" data-pass="menejer123">Menejer</button>
+        <button class="role-tab" data-email="murod@sahih.uz" data-pass="teacher123">O'qituvchi</button>
+        <button class="role-tab" data-email="parent@sahih.uz" data-pass="parent123">Ota-ona</button>
+        <button class="role-tab" data-email="student@sahih.uz" data-pass="student123">O'quvchi</button>
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label>Login (Email)</label>
+          <input type="email" class="form-control" id="loginEmail"
+            placeholder="admin@sahih.uz" value="admin@sahih.uz" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label>Parol</label>
+          <div class="input-wrap">
+            <input type="password" class="form-control input-pw" id="loginPassword"
+              placeholder="••••••••" value="admin123" required autocomplete="current-password" />
+            <button type="button" class="toggle-pw" id="togglePw" aria-label="Parolni ko'rish">👁</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login" id="loginBtn">
+          <span id="btnText">Kirish →</span>
+          <span class="spinner" id="btnSpinner"></span>
+        </button>
+      </form>
+
+      <div class="demo-section">
+        <strong>Demo loginlar:</strong>
+        <div class="demo-list">
+          <div class="demo-item" onclick="fillDemo('admin@sahih.uz','admin123')">
+            <div class="d-role">Administrator</div>
+            <div class="d-creds">admin@sahih.uz</div>
+          </div>
+          <div class="demo-item" onclick="fillDemo('murod@sahih.uz','teacher123')">
+            <div class="d-role">O'qituvchi</div>
+            <div class="d-creds">murod@sahih.uz</div>
+          </div>
+          <div class="demo-item" onclick="fillDemo('dilnoza@sahih.uz','teacher123')">
+            <div class="d-role">O'qituvchi 2</div>
+            <div class="d-creds">dilnoza@sahih.uz</div>
+          </div>
+          <div class="demo-item" onclick="fillDemo('jasur@sahih.uz','teacher123')">
+            <div class="d-role">O'qituvchi 3</div>
+            <div class="d-creds">jasur@sahih.uz</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="back-link">
+      <a href="/">← Asosiy sahifaga qaytish</a>
+    </div>
+  </div>
+
+  <script>
+    if (localStorage.getItem('sahih_token')) {
+      window.location.href = '/admin/dashboard.html';
+    }
+
+    // Role tab auto-fill
+    document.getElementById('roleTabs').addEventListener('click', function(e) {
+      const tab = e.target.closest('.role-tab');
+      if (!tab) return;
+      document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('loginEmail').value = tab.dataset.email;
+      document.getElementById('loginPassword').value = tab.dataset.pass;
+      document.getElementById('errorMsg').style.display = 'none';
+    });
+
+    // Mark admin tab active by default
+    document.querySelector('.role-tab').classList.add('active');
+
+    function fillDemo(email, pass) {
+      document.getElementById('loginEmail').value = email;
+      document.getElementById('loginPassword').value = pass;
+      document.getElementById('errorMsg').style.display = 'none';
+    }
+
+    // Toggle password visibility
+    document.getElementById('togglePw').addEventListener('click', function() {
+      const input = document.getElementById('loginPassword');
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      this.textContent = isHidden ? '🙈' : '👁';
+    });
+
+    // Login form
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const btnText = document.getElementById('btnText');
+      const spinner = document.getElementById('btnSpinner');
+      const err = document.getElementById('errorMsg');
+
+      btn.disabled = true;
+      btnText.textContent = 'Kirish...';
+      spinner.style.display = 'block';
+      err.style.display = 'none';
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('loginEmail').value,
+            password: document.getElementById('loginPassword').value
+          })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          localStorage.setItem('sahih_token', data.token);
+          localStorage.setItem('sahih_user', JSON.stringify(data.user));
+          window.location.href = '/admin/dashboard.html';
+        } else {
+          err.textContent = data.error || 'Login yoki parol noto\'g\'ri';
+          err.style.display = 'block';
+          btn.disabled = false;
+          btnText.textContent = 'Kirish →';
+          spinner.style.display = 'none';
+        }
+      } catch {
+        err.textContent = 'Server bilan bog\'lanib bo\'lmadi';
+        err.style.display = 'block';
+        btn.disabled = false;
+        btnText.textContent = 'Kirish →';
+        spinner.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

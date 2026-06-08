@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SAHIH Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo-icon">S</div>
+    <div class="sidebar-logo-text">SAHIH <span>Academy</span><br/><small>Boshqaruv paneli</small></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Asosiy</div>
+    <a href="/admin/dashboard.html" class="nav-item active"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="/admin/students.html" class="nav-item"><span class="nav-icon">👨‍🎓</span> O'quvchilar</a>
+    <a href="/admin/courses.html" class="nav-item"><span class="nav-icon">📚</span> Kurslar</a>
+    <a href="/admin/attendance.html" class="nav-item"><span class="nav-icon">✅</span> Davomat</a>
+    <a href="/admin/payments.html" class="nav-item"><span class="nav-icon">💰</span> To'lovlar</a>
+    <div class="nav-section-label">Tahlil</div>
+    <a href="/admin/analytics.html" class="nav-item"><span class="nav-icon">📈</span> Analitika</a>
+    <a href="/admin/leads.html" class="nav-item"><span class="nav-icon">📋</span> Arizalar <span class="nav-badge" id="leadsCount">0</span></a>
+    <div class="nav-section-label">Sozlamalar</div>
+    <a href="/admin/users.html" class="nav-item"><span class="nav-icon">👥</span> Foydalanuvchilar</a>
+    <a href="/" class="nav-item" target="_blank"><span class="nav-icon">🌐</span> Sayt</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="user-avatar" id="sidebarUserInit">A</div>
+      <div class="user-details"><strong id="sidebarUserName">Admin</strong><span id="sidebarUserRole">Administrator</span></div>
+    </div>
+    <button class="btn-logout" onclick="logout()">🚪 Chiqish</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main-content">
+  <header class="topbar">
+    <button class="hamburger-btn" id="hamburgerBtn"><span></span><span></span><span></span></button>
+    <span class="topbar-title">Dashboard</span>
+    <div class="topbar-right">
+      <span style="font-size:13px;color:var(--text-muted)" id="todayDate"></span>
+      <a href="/" target="_blank" class="btn btn-outline btn-sm">🌐 Sayt</a>
+    </div>
+  </header>
+
+  <div class="page-content">
+    <div class="page-header">
+      <div>
+        <h1 id="welcomeMsg">Xush kelibsiz!</h1>
+        <p>SAHIH Academy boshqaruv paneli</p>
+      </div>
+      <a href="/admin/students.html" class="btn btn-primary">+ Yangi o'quvchi</a>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="loading"><div class="spinner"></div></div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>📈 O'quvchilar o'sishi (6 oy)</h3>
+        <div class="chart-container"><canvas id="growthChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>💰 Daromad (6 oy)</h3>
+        <div class="chart-container"><canvas id="revenueChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>📚 Kurs mashhurligi</h3>
+        <div class="chart-container"><canvas id="popularityChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>✅ Davomat holati (joriy oy)</h3>
+        <div class="chart-container"><canvas id="attendanceChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- RECENT & LEADS -->
+    <div class="charts-grid">
+      <div class="card">
+        <div class="card-header"><h3>📋 Oxirgi arizalar</h3><a href="/admin/leads.html" class="btn btn-outline btn-sm">Barchasi</a></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Ism</th><th>Telefon</th><th>Kurs</th><th>Holat</th></tr></thead>
+          <tbody id="leadsTable"><tr><td colspan="4" class="loading"><div class="spinner"></div></td></tr></tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>👨‍🎓 Oxirgi o'quvchilar</h3><a href="/admin/students.html" class="btn btn-outline btn-sm">Barchasi</a></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Ism</th><th>Tel</th><th>Kurslar</th><th>Holat</th></tr></thead>
+          <tbody id="studentsTable"><tr><td colspan="4" class="loading"><div class="spinner"></div></td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/admin-common.js"></script>
+<script>
+const user = requireAuth();
+initUserDisplay();
+initSidebar();
+
+document.getElementById('todayDate').textContent = new Date().toLocaleDateString('uz', { weekday:'long', day:'numeric', month:'long' });
+document.getElementById('welcomeMsg').textContent = `Xush kelibsiz, ${user?.name?.split(' ')[0] || 'Admin'}! 👋`;
+
+async function loadDashboard() {
+  // Stats
+  const statsRes = await api('/analytics/overview');
+  if (!statsRes) return;
+  const stats = await statsRes.json();
+  const revenueChange = stats.revenueLastMonth > 0
+    ? Math.round(((stats.revenueThisMonth - stats.revenueLastMonth) / stats.revenueLastMonth) * 100) : 0;
+
+  document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-card"><div class="stat-icon blue">👨‍🎓</div><div class="stat-body"><strong>${stats.totalStudents}</strong><span>Jami o'quvchilar</span><div class="stat-change up">↑ ${stats.newThisMonth} bu oy</div></div></div>
+    <div class="stat-card"><div class="stat-icon gold">💰</div><div class="stat-body"><strong>${fmtMoney(stats.revenueThisMonth)}</strong><span>Joriy oy daromadi</span><div class="stat-change ${revenueChange >= 0 ? 'up' : 'down'}">${revenueChange >= 0 ? '↑' : '↓'} ${Math.abs(revenueChange)}% o'tgan oyga nisbatan</div></div></div>
+    <div class="stat-card"><div class="stat-icon green">✅</div><div class="stat-body"><strong>${stats.attendanceRate}%</strong><span>Davomat darajasi</span><div class="stat-change up">Joriy oy</div></div></div>
+    <div class="stat-card"><div class="stat-icon red">⏳</div><div class="stat-body"><strong>${stats.pendingPayments}</strong><span>Kutilayotgan to'lovlar</span><div class="stat-change down">Muddati o'tgan</div></div></div>
+    <div class="stat-card"><div class="stat-icon purple">📋</div><div class="stat-body"><strong>${stats.newLeads}</strong><span>Yangi arizalar</span><div class="stat-change up">Javob berilmagan</div></div></div>
+  `;
+
+  // Update leads badge
+  document.getElementById('leadsCount').textContent = stats.newLeads;
+
+  // Charts
+  const [growthRes, revenueRes, popularRes, attRes] = await Promise.all([
+    api('/analytics/student-growth'),
+    api('/analytics/revenue'),
+    api('/analytics/course-popularity'),
+    api('/analytics/attendance-overview'),
+  ]);
+
+  const growthData = await growthRes.json();
+  const revenueData = await revenueRes.json();
+  const popularData = await popularRes.json();
+  const attData = await attRes.json();
+
+  const chartDefaults = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } };
+
+  new Chart(document.getElementById('growthChart'), {
+    type: 'line',
+    data: {
+      labels: growthData.map(d => d.label),
+      datasets: [{ label: "O'quvchilar", data: growthData.map(d => d.count), borderColor: '#0B2C5C', backgroundColor: 'rgba(11,44,92,.08)', fill: true, tension: .4, pointBackgroundColor: '#C9A227', pointRadius: 5 }]
+    },
+    options: { ...chartDefaults, scales: { y: { beginAtZero: false, grid: { color: '#f0f0f0' } }, x: { grid: { display: false } } } }
+  });
+
+  new Chart(document.getElementById('revenueChart'), {
+    type: 'bar',
+    data: {
+      labels: revenueData.map(d => d.label),
+      datasets: [{ label: 'Daromad', data: revenueData.map(d => d.total), backgroundColor: '#C9A227', borderRadius: 6 }]
+    },
+    options: { ...chartDefaults, scales: { y: { beginAtZero: true, grid: { color: '#f0f0f0' }, ticks: { callback: v => (v/1000000).toFixed(1) + 'M' } }, x: { grid: { display: false } } } }
+  });
+
+  const subjectColors = { english: '#3B82F6', russian: '#EF4444', arabic: '#10B981', mathematics: '#F59E0B' };
+  new Chart(document.getElementById('popularityChart'), {
+    type: 'doughnut',
+    data: {
+      labels: popularData.map(d => d.name),
+      datasets: [{ data: popularData.map(d => d.enrolled), backgroundColor: popularData.map(d => subjectColors[d.subject] || '#999'), borderWidth: 2, borderColor: '#fff' }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { font: { size: 11 } } } } }
+  });
+
+  const attLabels = attData.filter(d => d.total > 0).map(d => d.name.length > 16 ? d.name.slice(0,16)+'…' : d.name);
+  new Chart(document.getElementById('attendanceChart'), {
+    type: 'bar',
+    data: {
+      labels: attLabels,
+      datasets: [
+        { label: 'Keldi', data: attData.filter(d=>d.total>0).map(d => d.present), backgroundColor: '#10B981', borderRadius: 4 },
+        { label: 'Kelmadi', data: attData.filter(d=>d.total>0).map(d => d.absent), backgroundColor: '#EF4444', borderRadius: 4 },
+      ]
+    },
+    options: { ...chartDefaults, plugins: { legend: { display: true, labels: { font: { size: 11 } } } }, scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: { color: '#f0f0f0' } } } }
+  });
+}
+
+async function loadRecentLeads() {
+  const res = await api('/leads?status=new');
+  const leads = await res.json();
+  const tbody = document.getElementById('leadsTable');
+  if (!leads.length) { tbody.innerHTML = `<tr><td colspan="4" class="empty-state" style="padding:24px;text-align:center;color:var(--text-muted)">Yangi arizalar yo'q</td></tr>`; return; }
+  tbody.innerHTML = leads.slice(0,5).map(l => `
+    <tr>
+      <td><strong>${l.full_name}</strong></td>
+      <td>${l.phone}</td>
+      <td><span class="badge badge-${l.course_interest}">${subjectLabel[l.course_interest] || l.course_interest || '—'}</span></td>
+      <td><span class="badge badge-new">Yangi</span></td>
+    </tr>
+  `).join('');
+}
+
+async function loadRecentStudents() {
+  const res = await api('/students');
+  const students = await res.json();
+  const tbody = document.getElementById('studentsTable');
+  if (!students.length) { tbody.innerHTML = `<tr><td colspan="4" class="empty-state" style="padding:24px;text-align:center">O'quvchilar yo'q</td></tr>`; return; }
+  tbody.innerHTML = students.slice(0,5).map(s => `
+    <tr>
+      <td><div class="student-name"><div class="avatar">${s.full_name.charAt(0)}</div>${s.full_name}</div></td>
+      <td>${s.phone}</td>
+      <td>${s.course_count || 0} kurs</td>
+      <td><span class="badge badge-${s.status}">${s.status === 'active' ? 'Faol' : 'Nofaol'}</span></td>
+    </tr>
+  `).join('');
+}
+
+loadDashboard();
+loadRecentLeads();
+loadRecentStudents();
+</script>
+</body>
+</html>

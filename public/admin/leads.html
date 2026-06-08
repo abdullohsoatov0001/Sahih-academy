@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arizalar — SAHIH Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><div class="sidebar-logo-icon">S</div><div class="sidebar-logo-text">SAHIH <span>Academy</span><br/><small>Boshqaruv paneli</small></div></div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Asosiy</div>
+    <a href="/admin/dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="/admin/students.html" class="nav-item"><span class="nav-icon">👨‍🎓</span> O'quvchilar</a>
+    <a href="/admin/courses.html" class="nav-item"><span class="nav-icon">📚</span> Kurslar</a>
+    <a href="/admin/attendance.html" class="nav-item"><span class="nav-icon">✅</span> Davomat</a>
+    <a href="/admin/payments.html" class="nav-item"><span class="nav-icon">💰</span> To'lovlar</a>
+    <div class="nav-section-label">Tahlil</div>
+    <a href="/admin/analytics.html" class="nav-item"><span class="nav-icon">📈</span> Analitika</a>
+    <a href="/admin/leads.html" class="nav-item active"><span class="nav-icon">📋</span> Arizalar</a>
+    <div class="nav-section-label">Sozlamalar</div>
+    <a href="/admin/users.html" class="nav-item"><span class="nav-icon">👥</span> Foydalanuvchilar</a>
+    <a href="/" class="nav-item" target="_blank"><span class="nav-icon">🌐</span> Sayt</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-info"><div class="user-avatar" id="sidebarUserInit">A</div><div class="user-details"><strong id="sidebarUserName">Admin</strong><span id="sidebarUserRole">Administrator</span></div></div>
+    <button class="btn-logout" onclick="logout()">🚪 Chiqish</button>
+  </div>
+</aside>
+
+<div class="main-content">
+  <header class="topbar">
+    <button class="hamburger-btn" id="hamburgerBtn"><span></span><span></span><span></span></button>
+    <span class="topbar-title">Arizalar (Lidlar)</span>
+  </header>
+
+  <div class="page-content">
+    <!-- Status tabs -->
+    <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap" id="leadTabs">
+      <button class="btn btn-primary" onclick="filterLeads('')" data-f="">Barchasi</button>
+      <button class="btn btn-outline" onclick="filterLeads('new')" data-f="new">🔵 Yangi</button>
+      <button class="btn btn-outline" onclick="filterLeads('contacted')" data-f="contacted">📞 Bog'lanildi</button>
+      <button class="btn btn-outline" onclick="filterLeads('enrolled')" data-f="enrolled">✅ Yozildi</button>
+      <button class="btn btn-outline" onclick="filterLeads('rejected')" data-f="rejected">❌ Rad etildi</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Saytdan kelgan arizalar</h3>
+        <span id="leadsCount" style="background:var(--gold-pale);color:var(--gold);padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600">0 ta</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Ism</th><th>Telefon</th><th>Email</th><th>Kurs qiziqishi</th><th>Sinov darsi</th><th>Vaqti</th><th>Holat</th><th>Amallar</th></tr></thead>
+          <tbody id="leadsBody"><tr><td colspan="9"><div class="loading"><div class="spinner"></div></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="leadDetailModal">
+  <div class="modal">
+    <div class="modal-header"><h3>Ariza tafsilotlari</h3><button class="modal-close" onclick="closeModal('leadDetailModal')">✕</button></div>
+    <div class="modal-body" id="leadDetailBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="updateLead('contacted')">📞 Bog'lanildi</button>
+      <button class="btn btn-primary" onclick="updateLead('enrolled')">✅ Yozildi</button>
+      <button class="btn btn-danger" onclick="updateLead('rejected')">❌ Rad etish</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/js/admin-common.js"></script>
+<script>
+requireAuth(); initUserDisplay(); initSidebar();
+
+let allLeads = [];
+let selectedLeadId = null;
+
+async function loadLeads() {
+  const res = await api('/leads');
+  allLeads = await res.json();
+  filterLeads('');
+}
+
+function filterLeads(status) {
+  // Update tab active state
+  document.querySelectorAll('#leadTabs button').forEach(btn => {
+    const f = btn.getAttribute('data-f');
+    btn.className = f === status ? 'btn btn-primary' : 'btn btn-outline';
+  });
+
+  const filtered = status ? allLeads.filter(l => l.status === status) : allLeads;
+  document.getElementById('leadsCount').textContent = `${filtered.length} ta`;
+  const tbody = document.getElementById('leadsBody');
+
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state" style="padding:40px">📋 <p>Arizalar yo'q</p></div></td></tr>`;
+    return;
+  }
+
+  const statusConfig = {
+    new: { label: '🔵 Yangi', cls: 'badge-new' },
+    contacted: { label: '📞 Bog\'lanildi', cls: 'badge-pending' },
+    enrolled: { label: '✅ Yozildi', cls: 'badge-active' },
+    rejected: { label: '❌ Rad', cls: 'badge-inactive' },
+  };
+
+  tbody.innerHTML = filtered.map((l, i) => {
+    const sc = statusConfig[l.status] || { label: l.status, cls: 'badge-inactive' };
+    return `
+      <tr>
+        <td style="color:var(--text-muted)">${i+1}</td>
+        <td><strong>${l.full_name}</strong></td>
+        <td><a href="tel:${l.phone}" style="color:var(--primary)">${l.phone}</a></td>
+        <td style="font-size:12px">${l.email || '—'}</td>
+        <td>${l.course_interest ? `<span class="badge badge-${l.course_interest}">${subjectLabel[l.course_interest]}</span>` : '—'}</td>
+        <td>${l.trial_requested ? '<span style="color:var(--success);font-weight:600">✅ Ha</span>' : '<span style="color:var(--text-muted)">Yo\'q</span>'}</td>
+        <td style="font-size:12px;color:var(--text-muted)">${fmtDate(l.created_at)}</td>
+        <td><span class="badge ${sc.cls}">${sc.label}</span></td>
+        <td><button class="btn btn-outline btn-sm" onclick="openLeadDetail(${l.id})">Ko'rish</button></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function openLeadDetail(id) {
+  const lead = allLeads.find(l => l.id === id);
+  if (!lead) return;
+  selectedLeadId = id;
+  document.getElementById('leadDetailBody').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="form-group"><label>Ism Familiya</label><div style="padding:10px;background:var(--off-white);border-radius:8px;font-size:14px">${lead.full_name}</div></div>
+      <div class="form-group"><label>Telefon</label><div style="padding:10px;background:var(--off-white);border-radius:8px;font-size:14px"><a href="tel:${lead.phone}" style="color:var(--primary)">${lead.phone}</a></div></div>
+      <div class="form-group"><label>Email</label><div style="padding:10px;background:var(--off-white);border-radius:8px;font-size:14px">${lead.email || '—'}</div></div>
+      <div class="form-group"><label>Kurs qiziqishi</label><div style="padding:10px;background:var(--off-white);border-radius:8px;font-size:14px">${lead.course_interest ? subjectLabel[lead.course_interest] : '—'}</div></div>
+    </div>
+    ${lead.message ? `<div class="form-group"><label>Xabar</label><div style="padding:10px;background:var(--off-white);border-radius:8px;font-size:14px">${lead.message}</div></div>` : ''}
+    <div style="display:flex;gap:12px;margin-top:8px">
+      <span style="background:${lead.trial_requested?'#F0FDF4':'#F8FAFC'};color:${lead.trial_requested?'var(--success)':'var(--text-muted)'};padding:6px 12px;border-radius:8px;font-size:13px">
+        ${lead.trial_requested ? '✅ Sinov darsi so\'radi' : 'Sinov darsi so\'ramadi'}
+      </span>
+      <span style="background:var(--off-white);color:var(--text-muted);padding:6px 12px;border-radius:8px;font-size:13px">
+        📅 ${fmtDate(lead.created_at)}
+      </span>
+    </div>
+  `;
+  openModal('leadDetailModal');
+}
+
+async function updateLead(status) {
+  if (!selectedLeadId) return;
+  const res = await api(`/leads/${selectedLeadId}`, { method: 'PUT', body: { status } });
+  if (res?.ok) {
+    toast(`Holat yangilandi: ${status}`);
+    closeModal('leadDetailModal');
+    loadLeads();
+  }
+}
+
+loadLeads();
+</script>
+</body>
+</html>

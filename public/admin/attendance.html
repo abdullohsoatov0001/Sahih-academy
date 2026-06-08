@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Davomat — SAHIH Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><div class="sidebar-logo-icon">S</div><div class="sidebar-logo-text">SAHIH <span>Academy</span><br/><small>Boshqaruv paneli</small></div></div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Asosiy</div>
+    <a href="/admin/dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="/admin/students.html" class="nav-item"><span class="nav-icon">👨‍🎓</span> O'quvchilar</a>
+    <a href="/admin/courses.html" class="nav-item"><span class="nav-icon">📚</span> Kurslar</a>
+    <a href="/admin/attendance.html" class="nav-item active"><span class="nav-icon">✅</span> Davomat</a>
+    <a href="/admin/payments.html" class="nav-item"><span class="nav-icon">💰</span> To'lovlar</a>
+    <div class="nav-section-label">Tahlil</div>
+    <a href="/admin/analytics.html" class="nav-item"><span class="nav-icon">📈</span> Analitika</a>
+    <a href="/admin/leads.html" class="nav-item"><span class="nav-icon">📋</span> Arizalar</a>
+    <div class="nav-section-label">Sozlamalar</div>
+    <a href="/admin/users.html" class="nav-item"><span class="nav-icon">👥</span> Foydalanuvchilar</a>
+    <a href="/" class="nav-item" target="_blank"><span class="nav-icon">🌐</span> Sayt</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-info"><div class="user-avatar" id="sidebarUserInit">A</div><div class="user-details"><strong id="sidebarUserName">Admin</strong><span id="sidebarUserRole">Administrator</span></div></div>
+    <button class="btn-logout" onclick="logout()">🚪 Chiqish</button>
+  </div>
+</aside>
+
+<div class="main-content">
+  <header class="topbar">
+    <button class="hamburger-btn" id="hamburgerBtn"><span></span><span></span><span></span></button>
+    <span class="topbar-title">Davomat</span>
+    <div class="topbar-right">
+      <button class="btn btn-primary" onclick="saveAttendance()" id="saveBtn" style="display:none">💾 Saqlash</button>
+    </div>
+  </header>
+
+  <div class="page-content">
+    <div style="display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start">
+
+      <!-- LEFT: Select course & date -->
+      <div class="card" style="position:sticky;top:84px">
+        <div class="card-header"><h3>Filtrlash</h3></div>
+        <div style="padding:20px">
+          <div class="form-group">
+            <label>Kurs</label>
+            <select class="form-control" id="attCourse" onchange="loadAttStudents()">
+              <option value="">Kursni tanlang...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Sana</label>
+            <input type="date" class="form-control" id="attDate" onchange="loadAttStudents()" />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <span style="font-size:12px;color:var(--text-muted)">Belgilash:</span>
+            <button class="att-btn present" onclick="markAll('present')">Barchasi keldi</button>
+            <button class="att-btn absent" onclick="markAll('absent')">Barchasi kelmadi</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Attendance sheet -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Davomat jadvali</h3>
+          <span id="attStats" style="font-size:13px;color:var(--text-muted)"></span>
+        </div>
+        <div id="attContent">
+          <div class="empty-state">📚 <p>Kurs va sana tanlang</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/js/admin-common.js"></script>
+<script>
+requireAuth(); initUserDisplay(); initSidebar();
+
+let attStudents = [];
+let attRecords = {};
+
+document.getElementById('attDate').value = new Date().toISOString().split('T')[0];
+
+async function loadCourses() {
+  const res = await api('/courses');
+  const courses = await res.json();
+  const sel = document.getElementById('attCourse');
+  sel.innerHTML = '<option value="">Kursni tanlang...</option>' +
+    courses.map(c => `<option value="${c.id}">${subjectEmoji[c.subject]} ${c.name}</option>`).join('');
+}
+
+async function loadAttStudents() {
+  const courseId = document.getElementById('attCourse').value;
+  const date = document.getElementById('attDate').value;
+  if (!courseId || !date) return;
+
+  const content = document.getElementById('attContent');
+  content.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+
+  const [studRes, attRes] = await Promise.all([
+    api(`/courses/${courseId}`),
+    api(`/attendance/course/${courseId}?date=${date}`)
+  ]);
+
+  const courseData = await studRes.json();
+  const attData = await attRes.json();
+
+  attStudents = courseData.students || [];
+  attRecords = {};
+  attData.forEach(a => { attRecords[a.student_id] = a.status; });
+
+  document.getElementById('saveBtn').style.display = attStudents.length ? 'flex' : 'none';
+  updateStats();
+
+  if (!attStudents.length) {
+    content.innerHTML = '<div class="empty-state">👥 <p>Bu kursda o\'quvchilar yo\'q</p></div>';
+    return;
+  }
+
+  content.innerHTML = `<div style="padding:8px 0">` +
+    attStudents.map(s => `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border)" id="row_${s.id}">
+        <div class="student-name"><div class="avatar">${s.full_name.charAt(0)}</div><div><strong>${s.full_name}</strong><div style="font-size:12px;color:var(--text-muted)">${s.phone}</div></div></div>
+        <div style="display:flex;gap:8px">
+          ${['present','absent','late','excused'].map(st => `
+            <button class="att-btn ${st} ${(attRecords[s.id]||'present')===st?'selected':''}"
+              onclick="setStatus(${s.id}, '${st}', this)">
+              ${st==='present'?'✅ Keldi':st==='absent'?'❌ Kelmadi':st==='late'?'⏰ Kech':st==='excused'?'📋 Sababli':''}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `).join('') + '</div>';
+
+  attStudents.forEach(s => { if (!attRecords[s.id]) attRecords[s.id] = 'present'; });
+}
+
+function setStatus(studentId, status, btn) {
+  attRecords[studentId] = status;
+  const row = document.getElementById(`row_${studentId}`);
+  row.querySelectorAll('.att-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  updateStats();
+}
+
+function markAll(status) {
+  attStudents.forEach(s => {
+    attRecords[s.id] = status;
+    const row = document.getElementById(`row_${s.id}`);
+    if (row) {
+      row.querySelectorAll('.att-btn').forEach(b => b.classList.remove('selected'));
+      const target = row.querySelector(`.att-btn.${status}`);
+      if (target) target.classList.add('selected');
+    }
+  });
+  updateStats();
+}
+
+function updateStats() {
+  const present = Object.values(attRecords).filter(v => v === 'present').length;
+  const total = attStudents.length;
+  document.getElementById('attStats').textContent = total > 0 ? `Keldi: ${present}/${total} (${Math.round(present/total*100)}%)` : '';
+}
+
+async function saveAttendance() {
+  const courseId = document.getElementById('attCourse').value;
+  const date = document.getElementById('attDate').value;
+  if (!courseId || !date) { toast('Kurs va sana tanlang!', 'error'); return; }
+
+  const records = attStudents.map(s => ({
+    student_id: s.id, course_id: parseInt(courseId), date, status: attRecords[s.id] || 'present'
+  }));
+
+  const btn = document.getElementById('saveBtn');
+  btn.textContent = 'Saqlanmoqda...'; btn.disabled = true;
+
+  const res = await api('/attendance', { method: 'POST', body: { records } });
+  btn.textContent = '💾 Saqlash'; btn.disabled = false;
+
+  if (res?.ok) toast(`${records.length} ta davomat saqlandi! ✅`);
+  else toast('Xatolik yuz berdi', 'error');
+}
+
+loadCourses();
+</script>
+</body>
+</html>

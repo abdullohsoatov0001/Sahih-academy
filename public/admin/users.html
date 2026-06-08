@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foydalanuvchilar — SAHIH Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><div class="sidebar-logo-icon">S</div><div class="sidebar-logo-text">SAHIH <span>Academy</span><br/><small>Boshqaruv paneli</small></div></div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Asosiy</div>
+    <a href="/admin/dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="/admin/students.html" class="nav-item"><span class="nav-icon">👨‍🎓</span> O'quvchilar</a>
+    <a href="/admin/courses.html" class="nav-item"><span class="nav-icon">📚</span> Kurslar</a>
+    <a href="/admin/attendance.html" class="nav-item"><span class="nav-icon">✅</span> Davomat</a>
+    <a href="/admin/payments.html" class="nav-item"><span class="nav-icon">💰</span> To'lovlar</a>
+    <div class="nav-section-label">Tahlil</div>
+    <a href="/admin/analytics.html" class="nav-item"><span class="nav-icon">📈</span> Analitika</a>
+    <a href="/admin/leads.html" class="nav-item"><span class="nav-icon">📋</span> Arizalar</a>
+    <div class="nav-section-label">Sozlamalar</div>
+    <a href="/admin/users.html" class="nav-item active"><span class="nav-icon">👥</span> Foydalanuvchilar</a>
+    <a href="/" class="nav-item" target="_blank"><span class="nav-icon">🌐</span> Sayt</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-info"><div class="user-avatar" id="sidebarUserInit">A</div><div class="user-details"><strong id="sidebarUserName">Admin</strong><span id="sidebarUserRole">Administrator</span></div></div>
+    <button class="btn-logout" onclick="logout()">🚪 Chiqish</button>
+  </div>
+</aside>
+
+<div class="main-content">
+  <header class="topbar">
+    <button class="hamburger-btn" id="hamburgerBtn"><span></span><span></span><span></span></button>
+    <span class="topbar-title">Foydalanuvchilar</span>
+    <div class="topbar-right"><button class="btn btn-primary" onclick="openModal('addUserModal')">+ Yangi foydalanuvchi</button></div>
+  </header>
+
+  <div class="page-content">
+    <div class="card">
+      <div class="card-header"><h3>Tizim foydalanuvchilari</h3></div>
+      <div style="padding:32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px" id="usersGrid">
+        <div class="loading"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD USER MODAL -->
+<div class="modal-overlay" id="addUserModal">
+  <div class="modal">
+    <div class="modal-header"><h3>Yangi foydalanuvchi</h3><button class="modal-close" onclick="closeModal('addUserModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>To'liq ism *</label><input class="form-control" id="u_name" placeholder="Ism Familiya" /></div>
+      <div class="form-group"><label>Email *</label><input class="form-control" id="u_email" placeholder="email@sahih.uz" type="email" /></div>
+      <div class="form-group"><label>Parol *</label><input class="form-control" id="u_pass" placeholder="Kamida 6 ta belgi" type="password" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Rol *</label>
+          <select class="form-control" id="u_role">
+            <option value="teacher">O'qituvchi</option>
+            <option value="admin">Administrator</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Telefon</label><input class="form-control" id="u_phone" placeholder="+998 90 000 00 00" /></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('addUserModal')">Bekor qilish</button>
+      <button class="btn btn-primary" onclick="addUser()">Saqlash</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/js/admin-common.js"></script>
+<script>
+requireAuth(); initUserDisplay(); initSidebar();
+
+const knownUsers = [
+  { name: 'Admin SAHIH', email: 'admin@sahih.uz', role: 'admin', phone: '+998901234567' },
+  { name: 'Murod Aliyev', email: 'murod@sahih.uz', role: 'teacher', phone: '+998901234568' },
+  { name: 'Dilnoza Karimova', email: 'dilnoza@sahih.uz', role: 'teacher', phone: '+998901234569' },
+  { name: 'Jasur Toshmatov', email: 'jasur@sahih.uz', role: 'teacher', phone: '+998901234570' },
+  { name: 'Nodira Yusupova', email: 'nodira@sahih.uz', role: 'teacher', phone: '+998901234571' },
+];
+
+function renderUsers() {
+  const roleLabels = { admin: 'Administrator', teacher: "O'qituvchi", student: "O'quvchi" };
+  const roleBg = { admin: 'var(--gold-pale)', teacher: '#EFF6FF', student: '#F0FDF4' };
+  const roleColor = { admin: 'var(--gold)', teacher: 'var(--info,#3B82F6)', student: 'var(--success)' };
+  document.getElementById('usersGrid').innerHTML = knownUsers.map(u => `
+    <div style="background:var(--off-white);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="avatar gold" style="width:48px;height:48px;font-size:18px">${u.name.charAt(0)}</div>
+        <div>
+          <strong style="display:block;font-size:14px;color:var(--primary)">${u.name}</strong>
+          <span style="font-size:12px;color:var(--text-muted)">${u.email}</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="background:${roleBg[u.role]};color:${roleColor[u.role]};padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600">${roleLabels[u.role]}</span>
+        <span style="font-size:12px;color:var(--text-muted)">${u.phone}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function addUser() {
+  const body = {
+    name: document.getElementById('u_name').value.trim(),
+    email: document.getElementById('u_email').value.trim(),
+    password: document.getElementById('u_pass').value,
+    role: document.getElementById('u_role').value,
+    phone: document.getElementById('u_phone').value.trim(),
+  };
+  if (!body.name || !body.email || !body.password) { toast("Majburiy maydonlarni to'ldiring!", 'error'); return; }
+  const res = await api('/auth/register', { method: 'POST', body });
+  if (res?.ok) {
+    toast("Foydalanuvchi qo'shildi!");
+    closeModal('addUserModal');
+    knownUsers.push({ name: body.name, email: body.email, role: body.role, phone: body.phone });
+    renderUsers();
+  } else {
+    const d = await res.json();
+    toast(d.error || 'Xatolik', 'error');
+  }
+}
+
+renderUsers();
+</script>
+</body>
+</html>

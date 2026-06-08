@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To'lovlar — SAHIH Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><div class="sidebar-logo-icon">S</div><div class="sidebar-logo-text">SAHIH <span>Academy</span><br/><small>Boshqaruv paneli</small></div></div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Asosiy</div>
+    <a href="/admin/dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+    <a href="/admin/students.html" class="nav-item"><span class="nav-icon">👨‍🎓</span> O'quvchilar</a>
+    <a href="/admin/courses.html" class="nav-item"><span class="nav-icon">📚</span> Kurslar</a>
+    <a href="/admin/attendance.html" class="nav-item"><span class="nav-icon">✅</span> Davomat</a>
+    <a href="/admin/payments.html" class="nav-item active"><span class="nav-icon">💰</span> To'lovlar</a>
+    <div class="nav-section-label">Tahlil</div>
+    <a href="/admin/analytics.html" class="nav-item"><span class="nav-icon">📈</span> Analitika</a>
+    <a href="/admin/leads.html" class="nav-item"><span class="nav-icon">📋</span> Arizalar</a>
+    <div class="nav-section-label">Sozlamalar</div>
+    <a href="/admin/users.html" class="nav-item"><span class="nav-icon">👥</span> Foydalanuvchilar</a>
+    <a href="/" class="nav-item" target="_blank"><span class="nav-icon">🌐</span> Sayt</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-info"><div class="user-avatar" id="sidebarUserInit">A</div><div class="user-details"><strong id="sidebarUserName">Admin</strong><span id="sidebarUserRole">Administrator</span></div></div>
+    <button class="btn-logout" onclick="logout()">🚪 Chiqish</button>
+  </div>
+</aside>
+
+<div class="main-content">
+  <header class="topbar">
+    <button class="hamburger-btn" id="hamburgerBtn"><span></span><span></span><span></span></button>
+    <span class="topbar-title">To'lovlar</span>
+    <div class="topbar-right"><button class="btn btn-primary" onclick="openModal('addPaymentModal')">+ To'lov qo'shish</button></div>
+  </header>
+
+  <div class="page-content">
+    <!-- Summary cards -->
+    <div class="stats-grid" style="margin-bottom:24px" id="payStats">
+      <div class="loading"><div class="spinner"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>To'lovlar jadvali</h3>
+        <div class="toolbar">
+          <input type="month" class="form-control" id="monthFilter" style="max-width:160px" onchange="loadPayments()" />
+          <select class="filter" id="statusFilter" onchange="loadPayments()">
+            <option value="">Barcha holatlar</option>
+            <option value="paid">To'langan</option>
+            <option value="pending">Kutilmoqda</option>
+            <option value="overdue">Muddati o'tgan</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>O'quvchi</th><th>Kurs</th><th>Summa</th><th>Oy</th><th>Holat</th><th>Sana</th><th>Amallar</th></tr></thead>
+          <tbody id="paymentsBody"><tr><td colspan="8"><div class="loading"><div class="spinner"></div></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PAYMENT MODAL -->
+<div class="modal-overlay" id="addPaymentModal">
+  <div class="modal">
+    <div class="modal-header"><h3>To'lov qo'shish</h3><button class="modal-close" onclick="closeModal('addPaymentModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>O'quvchi *</label><select class="form-control" id="p_student"><option value="">Tanlang...</option></select></div>
+      <div class="form-group"><label>Kurs *</label><select class="form-control" id="p_course"><option value="">Tanlang...</option></select></div>
+      <div class="form-row">
+        <div class="form-group"><label>Summa (so'm) *</label><input class="form-control" id="p_amount" type="number" placeholder="450000" /></div>
+        <div class="form-group"><label>Oy *</label><input class="form-control" id="p_month" type="month" /></div>
+      </div>
+      <div class="form-group"><label>Holat</label>
+        <select class="form-control" id="p_status">
+          <option value="paid">To'langan</option>
+          <option value="pending">Kutilmoqda</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Izoh</label><input class="form-control" id="p_notes" placeholder="Ixtiyoriy..." /></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('addPaymentModal')">Bekor qilish</button>
+      <button class="btn btn-primary" onclick="addPayment()">Saqlash</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/js/admin-common.js"></script>
+<script>
+requireAuth(); initUserDisplay(); initSidebar();
+
+const now = new Date();
+document.getElementById('monthFilter').value = now.toISOString().slice(0,7);
+document.getElementById('p_month').value = now.toISOString().slice(0,7);
+
+async function loadStats() {
+  const month = document.getElementById('monthFilter').value;
+  const res = await api(`/payments?month=${month}&status=paid`);
+  const paid = await res.json();
+  const paidTotal = paid.reduce((s, p) => s + p.amount, 0);
+
+  const res2 = await api(`/payments?month=${month}&status=pending`);
+  const pending = await res2.json();
+  const pendingTotal = pending.reduce((s, p) => s + p.amount, 0);
+
+  document.getElementById('payStats').innerHTML = `
+    <div class="stat-card"><div class="stat-icon green">✅</div><div class="stat-body"><strong>${fmtMoney(paidTotal)}</strong><span>To'langan (${month})</span><div class="stat-change up">${paid.length} ta to'lov</div></div></div>
+    <div class="stat-card"><div class="stat-icon red">⏳</div><div class="stat-body"><strong>${fmtMoney(pendingTotal)}</strong><span>Kutilayotgan</span><div class="stat-change down">${pending.length} ta o'quvchi</div></div></div>
+    <div class="stat-card"><div class="stat-icon blue">💰</div><div class="stat-body"><strong>${fmtMoney(paidTotal + pendingTotal)}</strong><span>Jami kutilgan</span></div></div>
+  `;
+}
+
+async function loadPayments() {
+  loadStats();
+  const month = document.getElementById('monthFilter').value;
+  const status = document.getElementById('statusFilter').value;
+  let url = '/payments?';
+  if (month) url += `month=${month}&`;
+  if (status) url += `status=${status}&`;
+  const res = await api(url);
+  const payments = await res.json();
+  const tbody = document.getElementById('paymentsBody');
+  if (!payments.length) { tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state" style="padding:32px">💰 <p>To'lovlar topilmadi</p></div></td></tr>`; return; }
+  tbody.innerHTML = payments.map((p, i) => `
+    <tr>
+      <td style="color:var(--text-muted)">${i+1}</td>
+      <td><div class="student-name"><div class="avatar">${p.full_name.charAt(0)}</div>${p.full_name}</div></td>
+      <td style="font-size:13px">${p.course_name}</td>
+      <td><strong style="color:var(--primary)">${fmtMoney(p.amount)}</strong></td>
+      <td>${p.month}</td>
+      <td><span class="badge badge-${p.status}">${p.status==='paid'?'✅ To\'langan':p.status==='pending'?'⏳ Kutilmoqda':'⚠️ Muddati o\'tgan'}</span></td>
+      <td>${p.paid_at ? fmtDate(p.paid_at) : '—'}</td>
+      <td>
+        ${p.status !== 'paid' ? `<button class="btn btn-primary btn-sm" onclick="markPaid(${p.id})">✅ Qabul qilish</button>` : ''}
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function loadStudentsAndCourses() {
+  const [sRes, cRes] = await Promise.all([api('/students'), api('/courses')]);
+  const students = await sRes.json();
+  const courses = await cRes.json();
+  document.getElementById('p_student').innerHTML = '<option value="">Tanlang...</option>' +
+    students.map(s => `<option value="${s.id}">${s.full_name} — ${s.phone}</option>`).join('');
+  document.getElementById('p_course').innerHTML = '<option value="">Tanlang...</option>' +
+    courses.map(c => `<option value="${c.id}">${c.name} (${fmtMoney(c.price_monthly)}/oy)</option>`).join('');
+}
+
+async function addPayment() {
+  const body = {
+    student_id: document.getElementById('p_student').value,
+    course_id: document.getElementById('p_course').value,
+    amount: parseInt(document.getElementById('p_amount').value),
+    month: document.getElementById('p_month').value,
+    status: document.getElementById('p_status').value,
+    notes: document.getElementById('p_notes').value,
+  };
+  if (!body.student_id || !body.course_id || !body.amount || !body.month) { toast('Barcha majburiy maydonlarni to\'ldiring!', 'error'); return; }
+  const res = await api('/payments', { method: 'POST', body });
+  if (res?.ok) { toast("To'lov saqlandi!"); closeModal('addPaymentModal'); loadPayments(); }
+  else toast('Xatolik', 'error');
+}
+
+async function markPaid(id) {
+  const res = await api(`/payments/${id}`, { method: 'PUT', body: { status: 'paid' } });
+  if (res?.ok) { toast("To'lov tasdiqlandi! ✅"); loadPayments(); }
+}
+
+loadPayments();
+loadStudentsAndCourses();
+</script>
+</body>
+</html>
